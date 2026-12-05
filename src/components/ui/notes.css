@@ -95,3 +95,116 @@
     width: 150px;
   }
 }
+/* ---------- টু-ডু তালিকা ---------- */
+
+.note[data-type='todo'] {
+  width: clamp(200px, 19vw, 255px);
+}
+
+.todo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 10px 10px;
+}
+
+.todo-title {
+  all: unset;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 2px 0 4px;
+  border-bottom: 1px solid #0000002e;
+}
+
+.todo-title::placeholder {
+  color: #2b2a2260;
+}
+
+.todo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.todo-check {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  accent-color: #5d7f46;
+  cursor: pointer;
+}
+
+.todo-text {
+  all: unset;
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.todo-item[data-done='true'] .todo-text {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+.todo-del {
+  all: unset;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.todo-item:hover .todo-del,
+.todo-del:focus-visible {
+  opacity: 0.6;
+}
+
+.todo-del:hover {
+  opacity: 1;
+  background: #0000001a;
+}
+
+.todo-add {
+  all: unset;
+  margin-top: 4px;
+  padding: 5px 7px;
+  border-radius: 5px;
+  background: #ffffff55;
+  font-size: 13px;
+}
+
+.todo-add::placeholder {
+  color: #2b2a2275;
+}
+
+.todo-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 20px;
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+.todo-clear {
+  all: unset;
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+}

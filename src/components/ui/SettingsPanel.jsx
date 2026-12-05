@@ -40,6 +40,10 @@ export default function SettingsPanel() {
     setSetting('notes', true); // নোটস লুকানো থাকলে আগে চালু করো
     addNote();
   };
+    const onAddTodo = () => {
+    setSetting('notes', true);
+    addNote('todo');
+  };
 
   return (
     <div className="settings" ref={ref}>
@@ -59,15 +63,35 @@ export default function SettingsPanel() {
             </label>
           ))}
 
+          <label className="settings-row settings-focus">
+            <span>ফোকাস মোড (শুধু দৃশ্য)</span>
+            <input
+              type="checkbox"
+              className="settings-switch"
+              checked={settings.focus}
+              onChange={(e) => setSetting('focus', e.target.checked)}
+            />
+          </label>
+
           <button
             type="button"
             className="settings-add"
             disabled={notes.length >= MAX_NOTES}
             onClick={onAddNote}
+
           >
             {notes.length >= MAX_NOTES
               ? `সর্বোচ্চ ${MAX_NOTES}টি নোট`
               : '+ নতুন স্টিকি নোট'}
+          </button>
+         
+          <button
+            type="button"
+            className="settings-add"
+            disabled={notes.length >= MAX_NOTES}
+            onClick={onAddTodo}
+          >
+            + নতুন টু-ডু তালিকা
           </button>
 
           <button type="button" className="settings-reset" onClick={resetSettings}>

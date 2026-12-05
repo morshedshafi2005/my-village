@@ -33,7 +33,7 @@ export default function WeatherPanel() {
         aria-hidden="true"
       />
 
-      {data && (
+            {data && !settings.focus && (
         <section className="weather-panel" aria-label="আবহাওয়া">
           <span className="weather-label">{LOCATION.name} · আবহাওয়া</span>
           <strong className="weather-temp">{n(data.temp)}°</strong>
@@ -56,7 +56,7 @@ export default function WeatherPanel() {
         </section>
       )}
 
-      {!data && status === 'error' && (
+      {!data && status === 'error' && !settings.focus && (
         <section className="weather-panel" aria-label="আবহাওয়া">
           <span className="weather-meta">আবহাওয়া পাওয়া যায়নি</span>
         </section>

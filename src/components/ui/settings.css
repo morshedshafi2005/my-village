@@ -119,3 +119,8 @@
   opacity: 0.5;
   cursor: default;
 }
+.settings-focus {
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid #fffde022;
+}

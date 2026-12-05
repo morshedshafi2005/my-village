@@ -2,10 +2,21 @@
 
 import './notes.css';
 import { useRef, useState } from 'react';
-import { useNotes, updateNote, removeNote, raiseNote } from '@/lib/notes';
+import {
+  useNotes,
+  updateNote,
+  removeNote,
+  raiseNote,
+  addItem,
+  toggleItem,
+  editItem,
+  removeItem,
+  clearDone,
+} from '@/lib/notes';
 import { useSettings } from '@/lib/settings';
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+const bn = (n) => String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
 
 function PinIcon({ filled }) {
   return (
@@ -43,10 +54,101 @@ function CloseIcon() {
   );
 }
 
+/* ---------- টু-ডু তালিকার ভেতরের অংশ ---------- */
+
+function TodoBody({ note }) {
+  const [draft, setDraft] = useState('');
+  const items = note.items || [];
+  const doneCount = items.filter((i) => i.done).length;
+
+  const submit = () => {
+    const text = draft.trim();
+    if (!text) return;
+    addItem(note.id, text);
+    setDraft('');
+  };
+
+  return (
+    <div className="todo" onFocus={() => raiseNote(note.id)}>
+      <input
+        className="todo-title"
+        value={note.title || ''}
+        placeholder="তালিকার নাম"
+        aria-label="তালিকার নাম"
+        spellCheck={false}
+        onChange={(e) => updateNote(note.id, { title: e.target.value })}
+      />
+
+      <ul className="todo-list">
+        {items.map((it) => (
+          <li key={it.id} className="todo-item" data-done={it.done}>
+            <input
+              type="checkbox"
+              className="todo-check"
+              checked={it.done}
+              aria-label="সম্পন্ন"
+              onChange={() => toggleItem(note.id, it.id)}
+            />
+            <input
+              className="todo-text"
+              value={it.text}
+              aria-label="কাজ"
+              spellCheck={false}
+              onChange={(e) => editItem(note.id, it.id, e.target.value)}
+            />
+            <button
+              type="button"
+              className="todo-del"
+              aria-label="কাজ মুছুন"
+              onClick={() => removeItem(note.id, it.id)}
+            >
+              ×
+            </button>
+          </li>
+        ))}
+      </ul>
+
+      <input
+        className="todo-add"
+        value={draft}
+        placeholder="+ নতুন কাজ লিখে Enter চাপুন"
+        aria-label="নতুন কাজ"
+        spellCheck={false}
+        onChange={(e) => setDraft(e.target.value)}
+        onKeyDown={(e) => {
+          // বাংলা কিবোর্ডের লেখা চলাকালীন Enter-এ যোগ হবে না
+          if (e.key === 'Enter' && !e.nativeEvent.isComposing) {
+            e.preventDefault();
+            submit();
+          }
+        }}
+      />
+
+      <div className="todo-foot">
+        <span>
+          {bn(doneCount)}/{bn(items.length)} সম্পন্ন
+        </span>
+        {doneCount > 0 && (
+          <button
+            type="button"
+            className="todo-clear"
+            onClick={() => clearDone(note.id)}
+          >
+            সম্পন্ন মুছুন
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* ---------- একটি নোট (স্টিকি বা তালিকা) ---------- */
+
 function Note({ note }) {
   const start = useRef(null);
   const [live, setLive] = useState(null); // টানার সময় সাময়িক অবস্থান
   const pos = live ?? note;
+  const isTodo = note.type === 'todo';
 
   const onDown = (e) => {
     if (note.pinned || e.button !== 0) return;
@@ -82,8 +184,12 @@ function Note({ note }) {
 
   const stop = (e) => e.stopPropagation();
 
+  const hasContent = isTodo
+    ? (note.items || []).length > 0 || (note.title || '').trim()
+    : note.text.trim();
+
   const onRemove = () => {
-    if (note.text.trim() && !window.confirm('নোটটি মুছে ফেলবে?')) return;
+    if (hasContent && !window.confirm('এটি মুছে ফেলবে?')) return;
     removeNote(note.id);
   };
 
@@ -91,6 +197,7 @@ function Note({ note }) {
     <article
       className="note"
       data-pinned={note.pinned}
+      data-type={isTodo ? 'todo' : 'note'}
       style={{
         left: `${pos.x}%`,
         top: `${pos.y}%`,
@@ -121,7 +228,7 @@ function Note({ note }) {
           <button
             type="button"
             className="note-btn"
-            aria-label="নোট মুছুন"
+            aria-label="মুছুন"
             onPointerDown={stop}
             onClick={onRemove}
           >
@@ -130,15 +237,19 @@ function Note({ note }) {
         </div>
       </div>
 
-      <textarea
-        className="note-text"
-        value={note.text}
-        placeholder="লিখুন…"
-        aria-label="নোট"
-        spellCheck={false}
-        onFocus={() => raiseNote(note.id)}
-        onChange={(e) => updateNote(note.id, { text: e.target.value })}
-      />
+      {isTodo ? (
+        <TodoBody note={note} />
+      ) : (
+        <textarea
+          className="note-text"
+          value={note.text}
+          placeholder="লিখুন…"
+          aria-label="নোট"
+          spellCheck={false}
+          onFocus={() => raiseNote(note.id)}
+          onChange={(e) => updateNote(note.id, { text: e.target.value })}
+        />
+      )}
     </article>
   );
 }
@@ -147,7 +258,7 @@ export default function StickyNotes() {
   const notes = useNotes();
   const settings = useSettings();
 
-  if (!settings.notes) return null;
+  if (!settings.notes || settings.focus) return null;
 
   return (
     <div className="notes-layer">

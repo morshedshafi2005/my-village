@@ -18,7 +18,7 @@ export default function ClockPanel() {
   }, []);
 
   // তিনটিই বন্ধ থাকলে পুরো প্যানেল লুকাবে
-  if (!s.clock && !s.dates && !s.sunInfo) return null;
+  if (s.focus || (!s.clock && !s.dates && !s.sunInfo)) return null;
 
   return (
     <section className="clock-panel" aria-label="Bangladesh local date and time">

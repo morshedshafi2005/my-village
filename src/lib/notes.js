@@ -4,6 +4,7 @@ import { useSyncExternalStore } from 'react';
 
 const KEY = 'my-village-notes-v1';
 export const MAX_NOTES = 12;
+export const MAX_ITEMS = 20;
 const COLORS = ['#f4e6a1', '#cfe3c0', '#f3cdb6', '#c9dce8'];
 const EMPTY = [];
 
@@ -34,17 +35,23 @@ function commit(next) {
 }
 
 const topZ = () => notes.reduce((m, n) => Math.max(m, n.z || 0), 0);
+const uid = (p) =>
+  `${p}${Date.now().toString(36)}${Math.floor(Math.random() * 1000)}`;
 
+// type: 'note' (স্টিকি নোট) বা 'todo' (তালিকা)
 // x, y: পর্দার শতাংশ, তাই পর্দার মাপ বদলালেও নোট আনুপাতিক থাকে
-export function addNote() {
+export function addNote(type = 'note') {
   load();
   if (notes.length >= MAX_NOTES) return false;
   const n = notes.length;
   commit([
     ...notes,
     {
-      id: `n${Date.now().toString(36)}${Math.floor(Math.random() * 1000)}`,
+      id: uid('n'),
+      type,
       text: '',
+      title: '',
+      items: [],
       x: 28 + (n % 6) * 5,
       y: 24 + (n % 6) * 6,
       z: topZ() + 1,
@@ -74,6 +81,45 @@ export function raiseNote(id) {
   if (!cur || cur.z === top) return;
   updateNote(id, { z: top + 1 });
 }
+
+/* ---------- টু-ডু তালিকার কাজ ---------- */
+
+function mapItems(id, fn) {
+  load();
+  commit(
+    notes.map((n) => (n.id === id ? { ...n, items: fn(n.items || []) } : n))
+  );
+}
+
+export function addItem(id, text) {
+  mapItems(id, (items) =>
+    items.length >= MAX_ITEMS
+      ? items
+      : [...items, { id: uid('i'), text, done: false }]
+  );
+}
+
+export function toggleItem(id, itemId) {
+  mapItems(id, (items) =>
+    items.map((i) => (i.id === itemId ? { ...i, done: !i.done } : i))
+  );
+}
+
+export function editItem(id, itemId, text) {
+  mapItems(id, (items) =>
+    items.map((i) => (i.id === itemId ? { ...i, text } : i))
+  );
+}
+
+export function removeItem(id, itemId) {
+  mapItems(id, (items) => items.filter((i) => i.id !== itemId));
+}
+
+export function clearDone(id) {
+  mapItems(id, (items) => items.filter((i) => !i.done));
+}
+
+/* ---------- ভাগ করা ভান্ডার ---------- */
 
 function subscribe(fn) {
   listeners.add(fn);
