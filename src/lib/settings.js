@@ -12,6 +12,7 @@ export const DEFAULTS = {
   weather: true,
   notes: true,
   focus: false,
+  calendar: false,
 };
 
 let current = DEFAULTS;
