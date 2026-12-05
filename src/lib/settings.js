@@ -10,6 +10,7 @@ export const DEFAULTS = {
   dates: true,
   sunInfo: true,
   weather: true,
+  notes: true,
 };
 
 let current = DEFAULTS;

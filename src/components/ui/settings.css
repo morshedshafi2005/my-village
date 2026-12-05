@@ -99,3 +99,23 @@
   font-size: 12px;
   cursor: pointer;
 }
+.settings-add {
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #fffde055;
+  background: #6f9a5566;
+  color: #fffde0;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.settings-add:hover:not(:disabled) {
+  background: #6f9a55aa;
+}
+
+.settings-add:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

@@ -1,0 +1,97 @@
+.notes-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 11;
+  pointer-events: none; /* নোটের বাইরে ক্লিক দৃশ্যে যায় */
+}
+
+.note {
+  position: absolute;
+  width: clamp(160px, 16vw, 215px);
+  pointer-events: auto;
+  border-radius: 3px 3px 7px 7px;
+  color: #2b2a22;
+  transform: rotate(var(--tilt, 0deg));
+  box-shadow:
+    0 10px 20px #0000004d,
+    0 1px 0 #ffffff66 inset;
+}
+
+.note-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 26px;
+  padding: 0 4px 0 8px;
+  background: #0000001a;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.note[data-pinned='true'] .note-bar {
+  cursor: default;
+  background: #00000026;
+}
+
+.note-grip {
+  width: 28px;
+  height: 6px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    #00000033 0 4px,
+    transparent 4px 7px
+  );
+}
+
+.note[data-pinned='true'] .note-grip {
+  opacity: 0;
+}
+
+.note-actions {
+  display: flex;
+  gap: 2px;
+}
+
+.note-btn {
+  all: unset;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  cursor: pointer;
+  opacity: 0.55;
+}
+
+.note-btn:hover,
+.note-btn[aria-pressed='true'] {
+  opacity: 1;
+  background: #0000001a;
+}
+
+.note-text {
+  display: block;
+  width: 100%;
+  min-height: 110px;
+  padding: 8px 10px 12px;
+  border: 0;
+  outline: none;
+  resize: vertical;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.note-text::placeholder {
+  color: #2b2a2260;
+}
+
+@media (max-width: 640px) {
+  .note {
+    width: 150px;
+  }
+}

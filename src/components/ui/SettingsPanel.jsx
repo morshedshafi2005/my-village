@@ -3,16 +3,19 @@
 import './settings.css';
 import { useEffect, useRef, useState } from 'react';
 import { useSettings, setSetting, resetSettings } from '@/lib/settings';
+import { useNotes, addNote, MAX_NOTES } from '@/lib/notes';
 
 const ITEMS = [
   ['clock', 'ঘড়ি'],
   ['dates', 'তারিখ (বাংলা, হিজরি, ইংরেজি)'],
   ['sunInfo', 'সূর্যোদয় ও সূর্যাস্ত'],
   ['weather', 'আবহাওয়া'],
+  ['notes', 'নোটস'],
 ];
 
 export default function SettingsPanel() {
   const settings = useSettings();
+  const notes = useNotes();
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
 
@@ -33,6 +36,11 @@ export default function SettingsPanel() {
     };
   }, [open]);
 
+  const onAddNote = () => {
+    setSetting('notes', true); // নোটস লুকানো থাকলে আগে চালু করো
+    addNote();
+  };
+
   return (
     <div className="settings" ref={ref}>
       {open && (
@@ -50,6 +58,17 @@ export default function SettingsPanel() {
               />
             </label>
           ))}
+
+          <button
+            type="button"
+            className="settings-add"
+            disabled={notes.length >= MAX_NOTES}
+            onClick={onAddNote}
+          >
+            {notes.length >= MAX_NOTES
+              ? `সর্বোচ্চ ${MAX_NOTES}টি নোট`
+              : '+ নতুন স্টিকি নোট'}
+          </button>
 
           <button type="button" className="settings-reset" onClick={resetSettings}>
             সব চালু করো

@@ -8,6 +8,7 @@ import SettingsPanel from '@/components/ui/SettingsPanel';
 import NightSky from '@/components/village/NightSky';
 import NightShade from '@/components/village/NightShade';
 import HouseLights from '@/components/village/HouseLights';
+import StickyNotes from '@/components/ui/StickyNotes';
 import WeatherSky, {
   WeatherRain,
   PondRipples,
@@ -165,7 +166,8 @@ export default function VillageScene() {
       {/* UI */}
       <ClockPanel />
       <WeatherPanel />
-      <SettingsPanel />
+            <SettingsPanel />
+      <StickyNotes />
       <div className="scene-note">
         A little world of rural Bangladesh
       </div>
