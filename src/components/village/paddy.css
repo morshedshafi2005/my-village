@@ -1,0 +1,89 @@
+.paddy-patch {
+  position: absolute;
+  clip-path: var(--shape);
+  /* আইল: জমির কিনারায় সরু সীমানা + ভেতরে হালকা ছায়া */
+  box-shadow:
+    inset 0 0 0 2px #8c9a5e,
+    inset 0 6px 10px -4px #2d4a2a66;
+}
+
+/* গভীরতা অনুযায়ী আকার, স্বচ্ছতা ও রঙের ঝাপসা ভাব */
+.depth-far {
+  --shape: polygon(3% 0, 97% 0, 100% 100%, 0 100%);
+  opacity: 0.6;
+  filter: saturate(0.75) brightness(1.06);
+}
+
+.depth-mid {
+  --shape: polygon(6% 0, 94% 0, 100% 100%, 0 100%);
+  opacity: 0.8;
+}
+
+.depth-near {
+  --shape: polygon(10% 0, 90% 0, 100% 100%, 0 100%);
+  opacity: 0.9;
+  filter: brightness(0.92);
+}
+
+/* পাকা সোনালি ধান: ধানগাছের খাড়া দাগ সহ */
+.paddy-gold {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 3px, #ffffff16 3px 4px),
+    linear-gradient(180deg, #cdb862, #b19b48);
+}
+
+/* প্রায় পাকা: হলদে-সবুজ */
+.paddy-ripe {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 3px, #ffffff12 3px 4px),
+    linear-gradient(180deg, #a9b45a, #8fa24c);
+}
+
+/* কাটা জমি: নাড়ার সারি */
+.paddy-stubble {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 5px, #7c7344aa 5px 6px),
+    linear-gradient(180deg, #aaa166, #958b57);
+}
+
+/* খড়ের গাদা: মাটিতে ছায়াসহ */
+.haystack {
+  position: absolute;
+  width: 34px;
+  height: 32px;
+  transform-origin: 50% 100%;
+  transform: translateY(-100%) scale(var(--s, 1));
+}
+
+.haystack::after {
+  content: '';
+  position: absolute;
+  left: -14%;
+  right: -14%;
+  bottom: -4px;
+  height: 8px;
+  border-radius: 50%;
+  background: #1f3220;
+  opacity: 0.35;
+  filter: blur(2px);
+  z-index: -1;
+}
+
+.haystack-body {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    175deg,
+    #c9a95c 0 3px,
+    #b08f45 3px 6px
+  );
+  clip-path: polygon(
+    50% 0,
+    62% 12%,
+    85% 45%,
+    100% 100%,
+    0 100%,
+    15% 45%,
+    38% 12%
+  );
+}

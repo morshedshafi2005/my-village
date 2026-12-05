@@ -1,0 +1,59 @@
+.veg {
+  position: absolute;
+  bottom: 0;
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+
+.veg-sway {
+  animation: veg-sway 7s ease-in-out infinite alternate;
+}
+
+.veg-sway-slow {
+  animation-duration: 10s;
+  animation-delay: -3s;
+}
+
+@keyframes veg-sway {
+  from { transform: rotate(-1.2deg); }
+  to   { transform: rotate(1.2deg); }
+}
+
+/* Depth layers: layer-এর top লাইনটাই গাছের গোড়া */
+.veg-layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.veg-far {
+  top: 49%;
+  z-index: 4;
+  opacity: 0.8;
+  filter: saturate(0.7) brightness(1.08);
+}
+
+.veg-mid {
+  top: 67%;
+  z-index: 4;
+}
+
+.veg-near {
+  top: 94%;
+  z-index: 6;
+  filter: brightness(0.88);
+}
+
+@media (max-width: 640px) {
+  .veg-hide-sm {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .veg-sway {
+    animation: none;
+  }
+}

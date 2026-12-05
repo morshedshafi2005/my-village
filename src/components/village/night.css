@@ -1,0 +1,197 @@
+/* ---------- আকাশের রাত (sky-layer-এর ভেতরে) ---------- */
+
+.night-base {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, #07112a 0%, #10213f 55%, #27405f 100%);
+  transition: opacity 30s linear;
+}
+
+.night-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 70% 60% at var(--gx, 50%) 84%,
+    rgba(255, 160, 95, 0.8),
+    rgba(232, 110, 120, 0.38) 40%,
+    transparent 72%
+  );
+  transition: opacity 30s linear;
+}
+
+.night-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 30s linear;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 4px 1px #cfe0ff88;
+  opacity: var(--lum, 0.8);
+  animation: twinkle var(--dur, 4s) ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: var(--lum, 0.8);
+  }
+  50% {
+    opacity: calc(var(--lum, 0.8) * 0.35);
+  }
+}
+
+.night-moon {
+  position: absolute;
+  width: clamp(34px, 4.5vw, 58px);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  pointer-events: none;
+  filter: drop-shadow(0 0 14px #f6f0d666);
+  transition: left 30s linear, top 30s linear, opacity 3s ease;
+}
+
+.moon-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- পুরো দৃশ্যের ওপর রাতের ছায়া ---------- */
+
+.night-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  /* তারার জায়গায় হালকা, দিগন্তের ঘর-গাছ থেকে নিচে গাঢ় */
+  background: linear-gradient(
+    180deg,
+    rgb(185, 198, 226) 0%,
+    rgb(185, 198, 226) 26%,
+    rgb(95, 112, 165) 40%,
+    rgb(62, 80, 132) 50%,
+    rgb(58, 76, 128) 100%
+  );
+  transition: opacity 30s linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star {
+    animation: none;
+  }
+}
+.sky-layer .bird {
+  transition: opacity 20s linear;
+}
+
+.sky-layer:has(.night-base[data-night='true']) .bird {
+  opacity: 0;
+}
+/* ---------- রাতে ঘরের আলো ---------- */
+
+/* NightShade (z-index 7)-এর ওপরে, যাতে আলো ম্লান না হয় */
+.house-layer.house-lights {
+  z-index: 8;
+}
+
+.lamp-window {
+  position: absolute;
+  left: 54px;
+  top: 22px;
+  width: 10px;
+  height: 9px;
+  background: #ffd98a;
+  box-shadow:
+    0 0 6px 2px #ffbf5ecc,
+    0 0 18px 7px #ffa84a55;
+  transition: opacity 6s ease;
+}
+
+.lamp-spill {
+  position: absolute;
+  left: 8px;
+  right: -6px;
+  bottom: -7px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, #ffc26a55, transparent 70%);
+  transition: opacity 6s ease;
+}
+
+@keyframes lamp-flicker {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  45% {
+    filter: brightness(0.82);
+  }
+  60% {
+    filter: brightness(1.08);
+  }
+}
+
+.lamp-flicker {
+  animation: lamp-flicker 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lamp-flicker {
+    animation: none;
+  }
+}
+/* ---------- আবহাওয়া অনুযায়ী কুয়াশা ---------- */
+
+.mist {
+  transition: top 4s ease, height 4s ease;
+}
+
+.mist-band {
+  transition: opacity 4s ease;
+}
+
+/* ঘন কুয়াশা: বড় ও গাঢ় */
+.mist[data-level='fog'] {
+  top: 30%;
+  height: 52%;
+}
+
+.mist[data-level='fog'] .mist-band {
+  background: radial-gradient(
+    ellipse at center,
+    #eef0e6dd 0%,
+    #eef0e600 85%
+  );
+}
+
+.mist[data-level='fog'] .mist-a {
+  opacity: 0.95;
+}
+.mist[data-level='fog'] .mist-b {
+  opacity: 0.9;
+}
+.mist[data-level='fog'] .mist-c {
+  opacity: 0.8;
+}
+
+/* বৃষ্টিতে মাঝারি ধোঁয়াশা */
+.mist[data-level='rain'] .mist-a,
+.mist[data-level='storm'] .mist-a {
+  opacity: 0.6;
+}
+.mist[data-level='rain'] .mist-b,
+.mist[data-level='storm'] .mist-b {
+  opacity: 0.5;
+}
+.mist[data-level='rain'] .mist-c,
+.mist[data-level='storm'] .mist-c {
+  opacity: 0.4;
+}

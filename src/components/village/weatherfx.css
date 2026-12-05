@@ -1,0 +1,219 @@
+/* ---------- মেঘ ---------- */
+
+.wx-clouds {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 4s ease;
+  --c: rgba(188, 198, 203, 0.9);
+}
+
+.wx-clouds[data-level='partly'] {
+  opacity: 0.7;
+  --c: rgba(238, 241, 236, 0.85);
+}
+.wx-clouds[data-level='overcast'] {
+  opacity: 1;
+}
+.wx-clouds[data-level='fog'] {
+  opacity: 0.5;
+}
+.wx-clouds[data-level='rain'] {
+  opacity: 1;
+  --c: rgba(122, 136, 144, 0.92);
+}
+.wx-clouds[data-level='storm'] {
+  opacity: 1;
+  --c: rgba(68, 80, 95, 0.96);
+}
+
+.wx-cloud {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--c), transparent);
+  filter: blur(12px);
+  animation: wx-drift linear infinite alternate;
+  transition: opacity 4s ease;
+}
+
+/* আংশিক মেঘলায় অর্ধেক মেঘ থাকে */
+.wx-clouds[data-level='partly'] .wx-cloud:nth-child(n + 4) {
+  opacity: 0;
+}
+
+@keyframes wx-drift {
+  from {
+    transform: translateX(-6%);
+  }
+  to {
+    transform: translateX(6%);
+  }
+}
+
+/* বৃষ্টি-কুয়াশায় পাখি উড়ে না */
+.sky-layer:has(.wx-clouds[data-level='rain']) .bird,
+.sky-layer:has(.wx-clouds[data-level='storm']) .bird,
+.sky-layer:has(.wx-clouds[data-level='fog']) .bird {
+  opacity: 0;
+}
+
+/* ---------- বৃষ্টি ---------- */
+
+.wx-rain {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 3s ease;
+}
+
+.wx-rain[data-on='true'] {
+  opacity: 1;
+}
+
+.wx-rain-layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: calc(var(--tile) * -1);
+  background-size: var(--tile) var(--tile);
+  background-repeat: repeat;
+  will-change: transform;
+  animation: wx-fall var(--dur) linear infinite;
+}
+
+.wx-rain-far {
+  --tile: 320px;
+  --dur: 0.9s;
+  opacity: 0.8;
+}
+
+.wx-rain-near {
+  --tile: 440px;
+  --dur: 0.6s;
+}
+
+/* বজ্রসহ বৃষ্টিতে আরও দ্রুত ও ঘন */
+.wx-rain[data-level='storm'] .wx-rain-far {
+  --dur: 0.7s;
+  opacity: 1;
+}
+.wx-rain[data-level='storm'] .wx-rain-near {
+  --dur: 0.45s;
+}
+
+@keyframes wx-fall {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(var(--tile));
+  }
+}
+
+/* বিদ্যুতের ঝলক (শুধু storm-এ) */
+.wx-flash {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(
+    ellipse at 50% 20%,
+    rgba(215, 225, 255, 0.55),
+    rgba(190, 205, 240, 0.25) 60%,
+    transparent
+  );
+}
+
+.wx-rain[data-level='storm'] .wx-flash-a {
+  animation: wx-flash-a 11s linear infinite;
+}
+.wx-rain[data-level='storm'] .wx-flash-b {
+  animation: wx-flash-b 17s linear infinite;
+  animation-delay: 4s;
+}
+
+@keyframes wx-flash-a {
+  0%,
+  91%,
+  100% {
+    opacity: 0;
+  }
+  92% {
+    opacity: 0.9;
+  }
+  93% {
+    opacity: 0.1;
+  }
+  94.5% {
+    opacity: 1;
+  }
+  97% {
+    opacity: 0;
+  }
+}
+
+@keyframes wx-flash-b {
+  0%,
+  95%,
+  100% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 0.7;
+  }
+  97.5% {
+    opacity: 0.1;
+  }
+  98.5% {
+    opacity: 0.6;
+  }
+}
+
+/* ---------- পুকুরের ঢেউ ---------- */
+
+.wx-ripples {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 2s ease;
+}
+
+.wx-ripples[data-on='true'] {
+  opacity: 1;
+}
+
+.wx-ripples i {
+  position: absolute;
+  width: 22px;
+  height: 9px;
+  border: 1px solid rgba(235, 245, 240, 0.75);
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0.2);
+  animation: wx-ripple 2.4s ease-out infinite;
+}
+
+@keyframes wx-ripple {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.2);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wx-cloud,
+  .wx-rain-layer,
+  .wx-flash,
+  .wx-ripples i {
+    animation: none;
+  }
+}

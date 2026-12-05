@@ -1,0 +1,81 @@
+.weather-panel {
+  position: absolute;
+  z-index: 10;
+  top: 28px;
+  right: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  text-align: right;
+  color: #fffde0;
+  text-shadow: 0 2px 12px #20352c88;
+}
+
+.weather-label {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+}
+
+.weather-temp {
+  font-size: clamp(27px, 4vw, 43px);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.weather-cond {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.weather-meta {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.weather-forecast {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.weather-day {
+  display: grid;
+  grid-template-columns: 34px 70px 76px;
+  gap: 8px;
+  text-align: right;
+}
+
+.weather-day span:first-child {
+  text-align: left;
+}
+
+/* আকাশের ছায়া: মেঘ, কুয়াশা, বৃষ্টিতে পুরো দৃশ্য ধূসর হয় */
+.weather-tint {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  background: transparent;
+  transition: background 3s ease;
+}
+
+.weather-tint[data-condition='partly'] { background: #c5ccc822; }
+.weather-tint[data-condition='overcast'] { background: #8d999a44; }
+.weather-tint[data-condition='fog'] { background: #dfe4dd66; }
+.weather-tint[data-condition='rain'] { background: #54686f55; }
+.weather-tint[data-condition='storm'] { background: #36455a77; }
+
+@media (max-width: 640px) {
+  .weather-panel {
+    top: 20px;
+    right: 18px;
+  }
+  .weather-meta,
+  .weather-forecast {
+    display: none;
+  }
+}

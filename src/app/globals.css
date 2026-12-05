@@ -1,0 +1,795 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: #15231d;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.app-shell {
+  min-height: 100svh;
+}
+
+/* =================================
+   MAIN VILLAGE SCENE
+================================= */
+
+.village-scene {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #b8c9c4;
+}
+
+/* =================================
+   SKY
+================================= */
+
+.sky-layer {
+  position: absolute;
+  inset: 0 0 43%;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    #8eafb6 0%,
+    #c5d0c5 58%,
+    #e7d4ad 100%
+  );
+}
+
+.sun-disc {
+  position: absolute;
+  width: clamp(58px, 8vw, 104px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  right: 23%;
+  top: 35%;
+  background: #f5d79b;
+  box-shadow:
+    0 0 55px 20px #f6d9a455,
+    0 0 130px 55px #f6d9a422;
+}
+
+.cloud {
+  position: absolute;
+  width: 150px;
+  height: 25px;
+  border-radius: 50%;
+  background: #edf0e9;
+  opacity: .38;
+  filter: blur(9px);
+}
+
+.cloud-one {
+  left: 17%;
+  top: 25%;
+}
+
+.cloud-two {
+  right: 12%;
+  top: 18%;
+  transform: scale(.7);
+}
+
+/* Birds */
+
+.bird {
+  position: absolute;
+  width: 36px;
+  color: #40524c;
+  opacity: .8;
+}
+
+.bird-one {
+  left: 27%;
+  top: 34%;
+  transform: scale(.8);
+}
+
+.bird-two {
+  left: 34%;
+  top: 27%;
+  transform: scale(.55);
+}
+
+.bird-three {
+  right: 35%;
+  top: 20%;
+  transform: scale(.65);
+}
+
+/* =================================
+   DISTANT VILLAGE
+================================= */
+
+.far-distance {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 39%;
+  height: 19%;
+  z-index: 2;
+}
+
+.distant-tree-line {
+  position: absolute;
+  inset: 38% 0 0;
+  background: #536f59;
+  clip-path: polygon(
+    0 58%, 5% 35%, 9% 56%, 15% 28%,
+    20% 55%, 26% 37%, 33% 57%, 39% 25%,
+    45% 56%, 53% 32%, 59% 56%, 67% 24%,
+    73% 53%, 81% 30%, 88% 56%, 94% 27%,
+    100% 50%, 100% 100%, 0 100%
+  );
+  opacity: .9;
+}
+
+/* Houses */
+
+/* Distant Village Houses */
+
+.house-layer {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  right: 0;
+  top: calc(48% - 48px);
+  height: 48px;
+  pointer-events: none;
+}
+
+.house {
+  position: absolute;
+  bottom: 0;
+  width: 76px;
+  height: 48px;
+}
+
+.house-one {
+  left: 15%;
+  transform: scale(.95);
+}
+
+.house-two {
+  left: 31%;
+  transform: scale(.72);
+}
+
+.house-three {
+  left: 49%;
+  transform: scale(.88);
+}
+
+.house-four {
+  left: 68%;
+  transform: scale(.68);
+}
+
+.house-five {
+  right: 8%;
+  transform: scale(.9);
+}
+
+/* Five scattered village houses */
+
+.house-one {
+  left: 15%;
+  transform: scale(.95);
+}
+
+.house-two {
+  left: 31%;
+  bottom: 19%;
+  transform: scale(.72);
+}
+
+.house-three {
+  left: 49%;
+  bottom: 16%;
+  transform: scale(.88);
+}
+
+.house-four {
+  left: 68%;
+  bottom: 21%;
+  transform: scale(.68);
+}
+
+.house-five {
+  right: 8%;
+  bottom: 17%;
+  transform: scale(.9);
+}
+/* Align all houses with the same ground level */
+/* Natural village house arrangement */
+
+.house-one {
+  left: 13%;
+  bottom: 0;
+  transform: scale(.92);
+  transform-origin: bottom center;
+}
+
+.house-two {
+  left: 23%;
+  bottom: 0;
+  transform: scale(.66);
+  transform-origin: bottom center;
+}
+
+.house-three {
+  left: 51%;
+  bottom: 0;
+  transform: scale(.98);
+  transform-origin: bottom center;
+}
+
+.house-four {
+  left: 65%;
+  bottom: 0;
+  transform: scale(.62);
+  transform-origin: bottom center;
+}
+
+.house-five {
+  right: 4%;
+  bottom: 0;
+  transform: scale(.82);
+  transform-origin: bottom center;
+}
+.house-roof {
+  position: absolute;
+  left: -7px;
+  top: 0;
+  width: 90px;
+  height: 23px;
+  background: #77776b;
+  clip-path: polygon(
+    0 100%,
+    18% 0,
+    100% 70%,
+    100% 100%
+  );
+}
+
+.house-body {
+  position: absolute;
+  left: 9px;
+  right: 0;
+  bottom: 0;
+  height: 34px;
+  background: #b6a58a;
+  border-bottom: 4px solid #756f5d;
+}
+
+.house-door {
+  position: absolute;
+  width: 12px;
+  height: 23px;
+  left: 17px;
+  bottom: 0;
+  background: #665747;
+}
+
+.house-window {
+  position: absolute;
+  width: 10px;
+  height: 9px;
+  right: 12px;
+  top: 8px;
+  background: #536b67;
+}
+
+/* =================================
+   VILLAGE TREES
+================================= */
+
+.village-tree {
+  position: absolute;
+  bottom: 0;
+  width: 90px;
+  height: 115px;
+  transform-origin: bottom center;
+}
+
+.tree-trunk {
+  position: absolute;
+  bottom: 0;
+  left: 43px;
+  width: 7px;
+  height: 66px;
+  background: #66543c;
+  border-radius: 3px 3px 0 0;
+}
+
+.tree-crown {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: #486b48;
+}
+
+.crown-one {
+  width: 65px;
+  height: 57px;
+  left: 8px;
+  top: 12px;
+}
+
+.crown-two {
+  width: 55px;
+  height: 53px;
+  left: 30px;
+  top: 25px;
+  background: #55794e;
+}
+
+.crown-three {
+  width: 48px;
+  height: 48px;
+  left: 0;
+  top: 35px;
+  background: #3f6345;
+}
+
+/* Tree positions */
+
+.tree-one {
+  left: 5%;
+  transform: scale(.85);
+}
+
+.tree-two {
+  left: 43%;
+  transform: scale(.68);
+}
+
+.tree-three {
+  right: 19%;
+  transform: scale(.95);
+}
+
+/* Palm trees */
+
+.palm {
+  position: absolute;
+  bottom: 10%;
+  width: 12px;
+  height: 100px;
+}
+
+.palm-one {
+  left: 8%;
+  transform: scale(.9);
+}
+
+.palm-two {
+  right: 8%;
+  transform: scale(.7);
+}
+
+.palm i {
+  position: absolute;
+  bottom: 0;
+  left: 5px;
+  height: 95px;
+  width: 4px;
+  background: #625f43;
+  transform: rotate(4deg);
+}
+
+.palm b,
+.palm span {
+  position: absolute;
+  top: 0;
+  left: -27px;
+  width: 62px;
+  height: 35px;
+  border-radius: 100% 0;
+  border-top: 8px solid #3f654b;
+  transform: rotate(-18deg);
+}
+
+.palm span {
+  transform: rotate(55deg);
+  border-color: #527653;
+}
+
+/* =================================
+   PADDY FIELDS
+================================= */
+
+.field-layer {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  top: 48%;
+  bottom: 0;
+  background: linear-gradient(
+    180deg,
+    #78945d,
+    #4d7447 58%,
+    #345b3d
+  );
+  overflow: hidden;
+}
+
+.field-back {
+  position: absolute;
+  inset: 0 0 45%;
+  background: #829a60;
+  clip-path: polygon(
+    0 5%,
+    100% 0,
+    100% 100%,
+    0 72%
+  );
+  opacity: .75;
+}
+
+.field-front {
+  position: absolute;
+  inset: 35% -5% -8%;
+  background: linear-gradient(
+    180deg,
+    #6e8b4c,
+    #416d40
+  );
+  clip-path: polygon(
+    0 5%,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+}
+
+.field-lines {
+  position: absolute;
+  inset: 22% 0 0;
+  opacity: .22;
+  background: repeating-linear-gradient(
+    173deg,
+    transparent 0 23px,
+    #c4c17b 24px 26px,
+    transparent 27px 48px
+  );
+  transform: skewY(-2deg);
+}
+
+/* =================================
+   POND
+================================= */
+
+.pond-layer {
+  position: absolute;
+  z-index: 4;
+  right: 8%;
+  top: 59%;
+  width: 17%;
+  height: 10%;
+  border-radius: 50%;
+  background: linear-gradient(
+    160deg,
+    #6d9b9a,
+    #426f70
+  );
+  transform: rotate(-5deg);
+  border: 5px solid #78905e;
+  box-shadow: inset 0 4px 12px #d4e1c444;
+}
+
+.pond-shine {
+  position: absolute;
+  left: 20%;
+  top: 28%;
+  width: 40%;
+  height: 3px;
+  background: #d2dfc4;
+  opacity: .5;
+  border-radius: 50%;
+}
+
+/* =================================
+   HORIZONTAL VILLAGE ROAD
+================================= */
+
+.road-layer {
+  position: absolute;
+  z-index: 5;
+
+  /* Road runs from left to right */
+  left: -2%;
+  right: -2%;
+  top: 68%;
+
+  width: auto;
+  height: 13%;
+
+  background: #a58d69;
+
+  /* Slight natural bends */
+  clip-path: polygon(
+    0 28%,
+    12% 21%,
+    25% 32%,
+    38% 18%,
+    51% 30%,
+    65% 19%,
+    78% 29%,
+    90% 17%,
+    100% 25%,
+
+    100% 76%,
+    88% 83%,
+    75% 71%,
+    62% 85%,
+    49% 73%,
+    35% 86%,
+    22% 73%,
+    10% 83%,
+    0 72%
+  );
+
+  opacity: .96;
+}
+
+.road-edge {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    180deg,
+    #5b6c4266,
+    transparent 22%,
+    transparent 78%,
+    #5b6c4266
+  );
+}
+
+/* =================================
+   FOREGROUND
+================================= */
+
+.foreground-layer {
+  position: absolute;
+  z-index: 6;
+  inset: auto 0 0;
+  height: 20%;
+  pointer-events: none;
+}
+
+.foreground-shadow {
+  position: absolute;
+  inset: 50% 0 0;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    #1f3d2c99
+  );
+}
+
+.grass {
+  position: absolute;
+  bottom: 10%;
+  width: 3px;
+  height: 54px;
+  background: #304e32;
+  border-radius: 100%;
+  transform-origin: bottom;
+}
+
+.grass::before,
+.grass::after {
+  content: '';
+  position: absolute;
+  bottom: 20px;
+  width: 3px;
+  height: 34px;
+  background: #537443;
+  border-radius: 100%;
+  transform: rotate(-25deg);
+}
+
+.grass::after {
+  transform: rotate(25deg);
+  height: 27px;
+}
+
+.grass-a {
+  left: 8%;
+  transform: rotate(-8deg);
+}
+
+.grass-b {
+  left: 23%;
+  transform: scale(1.2) rotate(7deg);
+}
+
+.grass-c {
+  right: 18%;
+  transform: scale(1.3) rotate(-9deg);
+}
+
+.grass-d {
+  right: 5%;
+  transform: rotate(8deg);
+}
+
+/* =================================
+   ATMOSPHERE & UI
+================================= */
+
+.scene-vignette {
+  position: absolute;
+  z-index: 7;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 100px #17282055;
+}
+
+.clock-panel {
+  position: absolute;
+  z-index: 10;
+  top: 28px;
+  left: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  text-shadow: 0 2px 12px #20352c88;
+}
+
+.clock-label {
+  font-size: 10px;
+  letter-spacing: .2em;
+  color: #fffde0;
+}
+
+.clock-time {
+  font-size: clamp(27px, 4vw, 43px);
+  font-weight: 400;
+  letter-spacing: -.04em;
+}
+
+.clock-date {
+  font-size: 12px;
+  color: #fffde0;
+}
+
+.scene-note {
+  position: absolute;
+  z-index: 10;
+  bottom: 25px;
+  left: 30px;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 14px;
+  color: #fff8df;
+  text-shadow: 0 2px 8px #1b3027;
+}
+
+.starter-label {
+  position: absolute;
+  z-index: 10;
+  bottom: 28px;
+  right: 28px;
+  font-size: 9px;
+  letter-spacing: .16em;
+  color: #fff8dfbb;
+}
+
+/* =================================
+   MOBILE RESPONSIVENESS
+================================= */
+@media (max-width: 640px) {
+.house-layer {
+  top: calc(44% - 42px);
+  transform: scale(.85);
+  transform-origin: bottom center;
+}
+
+  .sky-layer {
+    bottom: 48%;
+  }
+
+  .far-distance {
+    bottom: 44%;
+    transform: scale(.8);
+    transform-origin: bottom;
+  }
+
+  .field-layer {
+    top: 44%;
+  }
+
+  .pond-layer {
+    right: 5%;
+    width: 23%;
+    top: 62%;
+  }
+
+  /* Keep road horizontal on mobile too */
+  .road-layer {
+    left: -2%;
+    right: -2%;
+    top: 68%;
+    width: auto;
+    height: 13%;
+  }
+
+  .clock-panel {
+    top: 20px;
+    left: 18px;
+  }
+
+  .scene-note {
+    left: 18px;
+    bottom: 18px;
+  }
+
+  .starter-label {
+    right: 18px;
+    bottom: 20px;
+    font-size: 7px;
+    max-width: 115px;
+    text-align: right;
+  }
+}
+
+/* =================================
+   NATURAL ANIMATIONS
+================================= */
+
+@media (prefers-reduced-motion: no-preference) {
+  .cloud-one {
+    animation: drift 75s linear infinite alternate;
+  }
+
+  .cloud-two {
+    animation: drift 95s linear infinite alternate-reverse;
+  }
+
+  .grass {
+    animation: breeze 4.5s ease-in-out infinite alternate;
+  }
+
+  @keyframes drift {
+    from {
+      translate: -12px 0;
+    }
+
+    to {
+      translate: 38px 5px;
+    }
+  }
+
+  @keyframes breeze {
+    from {
+      rotate: -4deg;
+    }
+
+    to {
+      rotate: 5deg;
+    }
+  }
+}

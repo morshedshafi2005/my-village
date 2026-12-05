@@ -1,0 +1,85 @@
+'use client';
+
+import './settings.css';
+import { useEffect, useRef, useState } from 'react';
+import { useSettings, setSetting, resetSettings } from '@/lib/settings';
+
+const ITEMS = [
+  ['clock', 'ঘড়ি'],
+  ['dates', 'তারিখ (বাংলা, হিজরি, ইংরেজি)'],
+  ['sunInfo', 'সূর্যোদয় ও সূর্যাস্ত'],
+  ['weather', 'আবহাওয়া'],
+];
+
+export default function SettingsPanel() {
+  const settings = useSettings();
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+
+  // বাইরে ক্লিক বা Escape চাপলে কার্ড বন্ধ হবে
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e) => {
+      if (ref.current && !ref.current.contains(e.target)) setOpen(false);
+    };
+    const onKey = (e) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('pointerdown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('pointerdown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  return (
+    <div className="settings" ref={ref}>
+      {open && (
+        <div className="settings-card" role="dialog" aria-label="সেটিংস">
+          <div className="settings-title">দেখানোর বিষয়</div>
+
+          {ITEMS.map(([key, label]) => (
+            <label className="settings-row" key={key}>
+              <span>{label}</span>
+              <input
+                type="checkbox"
+                className="settings-switch"
+                checked={settings[key]}
+                onChange={(e) => setSetting(key, e.target.checked)}
+              />
+            </label>
+          ))}
+
+          <button type="button" className="settings-reset" onClick={resetSettings}>
+            সব চালু করো
+          </button>
+        </div>
+      )}
+
+      <button
+        type="button"
+        className="settings-btn"
+        aria-label="সেটিংস"
+        aria-expanded={open}
+        onClick={() => setOpen((o) => !o)}
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          aria-hidden="true"
+        >
+          <path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12M20 17h0" />
+          <circle cx="16" cy="7" r="2" />
+          <circle cx="10" cy="12" r="2" />
+          <circle cx="18" cy="17" r="2" />
+        </svg>
+      </button>
+    </div>
+  );
+}

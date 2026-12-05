@@ -1,0 +1,38 @@
+.mist {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 40%;
+  height: 34%;
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.mist-band {
+  position: absolute;
+  left: -25%;
+  width: 150%;
+  border-radius: 50%;
+  filter: blur(18px);
+  background: radial-gradient(
+    ellipse at center,
+    #eef0e6bb 0%,
+    #eef0e600 70%
+  );
+}
+
+.mist-a { top: 6%;  height: 38%; opacity: 0.55; }
+.mist-b { top: 34%; height: 30%; opacity: 0.4; }
+.mist-c { top: 58%; height: 34%; opacity: 0.3; }
+
+@keyframes mist-drift {
+  from { transform: translateX(-6%); }
+  to   { transform: translateX(6%); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mist-a { animation: mist-drift 90s ease-in-out infinite alternate; }
+  .mist-b { animation: mist-drift 130s ease-in-out infinite alternate-reverse; }
+  .mist-c { animation: mist-drift 110s ease-in-out infinite alternate; }
+}
