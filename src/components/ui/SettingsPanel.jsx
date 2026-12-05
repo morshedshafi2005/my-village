@@ -10,8 +10,9 @@ const ITEMS = [
   ['dates', 'তারিখ (বাংলা, হিজরি, ইংরেজি)'],
   ['sunInfo', 'সূর্যোদয় ও সূর্যাস্ত'],
   ['weather', 'আবহাওয়া'],
-   ['notes', 'নোটস'],
-  ['calendar', 'মিনি ক্যালেন্ডার'],
+   ['notes', 'নোটস'], 
+    ['calendar', 'মিনি ক্যালেন্ডার'],
+  ['life', 'পাখি, ধোঁয়া ও শিশির'],
 ];
 
 export default function SettingsPanel() {

@@ -10,6 +10,7 @@ import NightShade from '@/components/village/NightShade';
 import HouseLights from '@/components/village/HouseLights';
 import StickyNotes from '@/components/ui/StickyNotes';
 import MiniCalendar from '@/components/ui/MiniCalendar';
+import { FlyingBirds, HouseSmoke, Dew } from '@/components/village/Life';
 import WeatherSky, {
   WeatherRain,
   PondRipples,
@@ -68,10 +69,7 @@ export default function VillageScene() {
         <Sun />
         <div className="cloud cloud-one" />
         <div className="cloud cloud-two" />
-
-        <Bird className="bird-one" />
-        <Bird className="bird-two" />
-                <Bird className="bird-three" />
+        <FlyingBirds />
         <WeatherSky />
       </div>
 
@@ -111,7 +109,7 @@ export default function VillageScene() {
         <House className="house-four" />
         <House className="house-five" />
       </div>
-
+      <HouseSmoke />
       {/* Pond */}
       <div className="pond-layer">
         <div className="pond-shine" />
@@ -147,7 +145,7 @@ export default function VillageScene() {
         <div className="grass grass-d" />
         <div className="foreground-shadow" />
       </div>
-
+      <Dew />
       {/* Vegetation: NEAR layer (frame edges) */}
       <div className="veg-layer veg-near">
                 <CoconutPalm style={{ left: '-8%', height: '68svh' }} />

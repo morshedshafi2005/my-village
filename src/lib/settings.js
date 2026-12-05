@@ -13,6 +13,7 @@ export const DEFAULTS = {
   notes: true,
   focus: false,
   calendar: false,
+  life: true,
 };
 
 let current = DEFAULTS;
