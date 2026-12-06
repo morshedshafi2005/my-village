@@ -1,0 +1,422 @@
+.road-life,
+.road-life-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.road-life {
+  z-index: 5;
+}
+
+/* রাতের ছায়া (z-index 7)-এর ওপরে, যাতে বাতি ম্লান না হয় */
+.road-life-glow {
+  z-index: 8;
+}
+
+/* ---------- সাইকেল ---------- */
+
+.rider {
+  position: absolute;
+  left: 0;
+  top: 76.3%; /* রাস্তার ওপর বসতে না মিললে এই সংখ্যা বদলাও */
+  width: 46px;
+  margin-top: -30px;
+  display: none;
+  animation-duration: 90s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: translate, opacity;
+}
+
+.rider[data-on='true'] {
+  display: block;
+}
+
+.rider-ltr {
+  animation-name: ride-ltr;
+}
+
+.rider-rtl {
+  animation-name: ride-rtl;
+}
+
+.rider-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: bob 0.45s ease-in-out infinite alternate;
+}
+
+.rider-rtl .rider-svg {
+  transform: scaleX(-1);
+}
+
+@keyframes bob {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 -1px;
+  }
+}
+
+/* ৯০ সেকেন্ডের চক্র: ৬৩ সেকেন্ড রাস্তা পেরোয়, বাকি সময় অপেক্ষা */
+@keyframes ride-ltr {
+  0% {
+    translate: -6vw 0;
+    opacity: 1;
+  }
+  70% {
+    translate: 106vw 0;
+    opacity: 1;
+  }
+  70.1%,
+  100% {
+    translate: 106vw 0;
+    opacity: 0;
+  }
+}
+
+@keyframes ride-rtl {
+  0% {
+    translate: 106vw 0;
+    opacity: 1;
+  }
+  70% {
+    translate: -6vw 0;
+    opacity: 1;
+  }
+  70.1%,
+  100% {
+    translate: -6vw 0;
+    opacity: 0;
+  }
+}
+
+.spokes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin 1.6s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.leg {
+  transform-box: view-box;
+  transform-origin: 23px 15px;
+  animation: pedal 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes pedal {
+  from {
+    rotate: -14deg;
+  }
+  to {
+    rotate: 14deg;
+  }
+}
+
+/* ---------- চায়ের দোকান ---------- */
+
+.stall {
+  position: absolute;
+  left: 16%;
+  top: 71.6%; /* রাস্তার ওপরের কিনারা */
+  width: 120px;
+  height: 92px;
+  transform: translateY(-100%) scale(1.1);
+  transform-origin: 0 100%;
+}
+
+.stall-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.stall-shutter {
+  transition: opacity 3s ease;
+}
+
+.stall[data-open='true'] .stall-shutter {
+  opacity: 0;
+}
+
+.stall-steam {
+  position: absolute;
+  left: 90px;
+  top: 38px;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  transition: opacity 4s ease;
+}
+
+.stall[data-open='true'] .stall-steam {
+  opacity: 1;
+}
+
+.stall-steam i {
+  position: absolute;
+  left: -4px;
+  top: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(235, 238, 235, 0.75),
+    rgba(235, 238, 235, 0) 70%
+  );
+  filter: blur(1px);
+  opacity: 0;
+  animation: steam 4s ease-out infinite;
+}
+
+.stall-steam i:nth-child(2) {
+  animation-delay: -1.3s;
+}
+
+.stall-steam i:nth-child(3) {
+  animation-delay: -2.6s;
+}
+
+@keyframes steam {
+  0% {
+    translate: 0 0;
+    scale: 0.5;
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  100% {
+    translate: 6px -22px;
+    scale: 2;
+    opacity: 0;
+  }
+}
+
+/* মানুষ: মাথা, শরীর, লুঙ্গি */
+.pp {
+  position: absolute;
+  bottom: 4px;
+  width: 11px;
+  height: 24px;
+  opacity: 0;
+  transition: opacity 3s ease;
+}
+
+.pp[data-on='true'] {
+  opacity: 1;
+}
+
+.pp[data-sit='true'] {
+  bottom: 14px;
+}
+
+.pp i {
+  position: absolute;
+  display: block;
+}
+
+.pp-head {
+  left: 2.5px;
+  top: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #a8795a;
+}
+
+.pp-cap {
+  left: 2px;
+  top: -1px;
+  width: 7px;
+  height: 3.5px;
+  border-radius: 4px 4px 0 0;
+  background: #eee8d8;
+}
+
+.pp-body {
+  left: 1px;
+  top: 6px;
+  width: 9px;
+  height: 10px;
+  border-radius: 3px 3px 1px 1px;
+  background: var(--shirt);
+}
+
+.pp-legs {
+  left: 1.5px;
+  top: 15px;
+  width: 8px;
+  height: 9px;
+  border-radius: 0 0 2px 2px;
+  background: var(--lungi);
+}
+
+.pp[data-sit='true'] .pp-legs {
+  left: 0;
+  top: 15px;
+  width: 14px;
+  height: 4px;
+  border-radius: 2px;
+}
+
+/* বাতির আলো */
+.stall-lamp {
+  position: absolute;
+  left: 60px;
+  top: 43px;
+  width: 96px;
+  height: 96px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 214, 140, 0.85),
+    rgba(255, 184, 90, 0.38) 38%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 6s ease;
+}
+
+.stall-spill {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: -8px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 196, 106, 0.4),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 6s ease;
+}
+
+.stall-glow[data-lit='true'] .stall-lamp,
+.stall-glow[data-lit='true'] .stall-spill {
+  opacity: 1;
+}
+
+/* ---------- গরু ---------- */
+
+.cows {
+  opacity: 0;
+  transition: opacity 5s ease;
+}
+
+.cows[data-on='true'] {
+  opacity: 1;
+}
+
+.cow {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w, 64px);
+  transform: translateY(-100%);
+}
+
+.cow-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cow-flip .cow-svg {
+  transform: scaleX(-1);
+}
+
+.cow-body {
+  fill: var(--cow);
+}
+
+.cow-patch {
+  fill: var(--patch);
+}
+
+.cow-ear {
+  fill: var(--patch);
+}
+
+.cow-neck {
+  stroke: var(--cow);
+}
+
+.cow-leg rect {
+  fill: var(--legs);
+}
+
+.cow-head {
+  transform-box: view-box;
+  transform-origin: 24px 17px;
+  animation: graze 6s ease-in-out infinite;
+}
+
+.cow-flip .cow-head {
+  animation-delay: -2.5s;
+}
+
+@keyframes graze {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  20% {
+    rotate: -8deg;
+  }
+  40% {
+    rotate: -2deg;
+  }
+  60% {
+    rotate: -9deg;
+  }
+  80% {
+    rotate: -3deg;
+  }
+}
+
+.cow-tail {
+  transform-box: view-box;
+  transform-origin: 56px 14px;
+  animation: swish 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes swish {
+  from {
+    rotate: -10deg;
+  }
+  to {
+    rotate: 14deg;
+  }
+}
+
+@media (max-width: 640px) {
+  .stall {
+    transform: translateY(-100%) scale(0.85);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rider {
+    display: none !important;
+  }
+  .spokes,
+  .leg,
+  .cow-head,
+  .cow-tail,
+  .stall-steam i {
+    animation: none;
+  }
+}

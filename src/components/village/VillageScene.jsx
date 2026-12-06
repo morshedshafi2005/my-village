@@ -11,6 +11,7 @@ import HouseLights from '@/components/village/HouseLights';
 import StickyNotes from '@/components/ui/StickyNotes';
 import MiniCalendar from '@/components/ui/MiniCalendar';
 import { FlyingBirds, HouseSmoke, Dew } from '@/components/village/Life';
+import { RoadLife, StallGlow } from '@/components/village/Daily';
 import WeatherSky, {
   WeatherRain,
   PondRipples,
@@ -136,7 +137,7 @@ export default function VillageScene() {
       <div className="road-layer">
         <div className="road-edge" />
       </div>
-
+      <RoadLife />
       {/* Foreground */}
       <div className="foreground-layer">
         <div className="grass grass-a" />
@@ -158,7 +159,8 @@ export default function VillageScene() {
 
       {/* Atmosphere */}
             <NightShade />
-      <HouseLights />
+            <HouseLights />
+      <StallGlow />
        <WeatherRain />
       <div className="scene-vignette" />
 

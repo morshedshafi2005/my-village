@@ -12,7 +12,8 @@ const ITEMS = [
   ['weather', 'আবহাওয়া'],
    ['notes', 'নোটস'], 
     ['calendar', 'মিনি ক্যালেন্ডার'],
-  ['life', 'পাখি, ধোঁয়া ও শিশির'],
+    ['life', 'পাখি, ধোঁয়া ও শিশির'],
+  ['daily', 'সাইকেল, গরু ও চায়ের দোকান'],
 ];
 
 export default function SettingsPanel() {
