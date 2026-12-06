@@ -160,3 +160,14 @@
     animation: none;
   }
 }
+@media (max-width: 640px) {
+  .timer {
+    top: auto;
+    bottom: 22px;
+    left: auto;
+    right: 16px;
+    transform: none;
+    flex-direction: column-reverse;
+    align-items: flex-end;
+  }
+}

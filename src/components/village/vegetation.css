@@ -57,3 +57,15 @@
     animation: none;
   }
 }
+/* লম্বা পর্দা (ফোন): গাছ প্রস্থ অনুযায়ী ছোট রাখা */
+@media (max-aspect-ratio: 4/5) {
+  .veg-near .veg {
+    max-height: 62vw;
+  }
+  .veg-mid .veg {
+    max-height: 34vw;
+  }
+  .veg-far .veg {
+    max-height: 20vw;
+  }
+}

@@ -178,9 +178,6 @@ export default function VillageScene() {
         A little world of rural Bangladesh
       </div>
 
-      <div className="starter-label">
-        WINTER SCENE · VISUAL FOUNDATION
-      </div>
     </section>
   );
 }
