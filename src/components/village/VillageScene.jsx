@@ -13,6 +13,7 @@ import MiniCalendar from '@/components/ui/MiniCalendar';
 import { FlyingBirds, HouseSmoke, Dew } from '@/components/village/Life';
 import { RoadLife, StallGlow } from '@/components/village/Daily';
 import PrayerPanel from '@/components/village/PrayerPanel';
+import TimerWidget from '@/components/ui/TimerWidget';
 import WeatherSky, {
   WeatherRain,
   PondRipples,
@@ -169,6 +170,7 @@ export default function VillageScene() {
       <ClockPanel />
       <WeatherPanel />
         <PrayerPanel />
+        <TimerWidget />
             <SettingsPanel />
             <StickyNotes />
       <MiniCalendar />

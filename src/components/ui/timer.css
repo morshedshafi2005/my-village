@@ -1,0 +1,162 @@
+.timer {
+  position: absolute;
+  z-index: 10;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.timer-pill {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid #fffde044;
+  background: #1d2e2788;
+  backdrop-filter: blur(6px);
+  color: #fffde0;
+  font-size: 13px;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+.timer-pill:hover,
+.timer-pill:focus-visible,
+.timer[data-status='running'] .timer-pill,
+.timer[data-status='paused'] .timer-pill,
+.timer[data-status='done'] .timer-pill {
+  opacity: 1;
+}
+
+.timer[data-status='running'] .timer-pill {
+  border-color: #9fd47a99;
+}
+
+.timer[data-status='done'] .timer-pill {
+  background: #7a5a1ecc;
+  animation: timer-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes timer-pulse {
+  0%,
+  100% {
+    scale: 1;
+  }
+  50% {
+    scale: 1.06;
+  }
+}
+
+.timer-card {
+  width: min(256px, 88vw);
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #1b2b25dd;
+  backdrop-filter: blur(10px);
+  color: #fffde0;
+  box-shadow: 0 10px 30px #0006;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.timer-title {
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+.timer-presets,
+.timer-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.timer-chip {
+  all: unset;
+  flex: 1;
+  text-align: center;
+  padding: 7px 6px;
+  border-radius: 8px;
+  border: 1px solid #fffde033;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.timer-chip:hover,
+.timer-chip:focus-visible {
+  background: #ffffff1c;
+}
+
+.timer-custom {
+  display: flex;
+  gap: 6px;
+}
+
+.timer-input {
+  all: unset;
+  flex: 1;
+  min-width: 0;
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: #ffffff1a;
+  font-size: 13px;
+}
+
+.timer-input::placeholder {
+  color: #fffde080;
+}
+
+.timer-go {
+  all: unset;
+  flex: 1;
+  text-align: center;
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: #6f9a55aa;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.timer-go:hover,
+.timer-go:focus-visible {
+  background: #6f9a55;
+}
+
+.timer-big {
+  text-align: center;
+  font-size: 34px;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.timer-done {
+  font-size: 24px;
+  color: #ffd98a;
+}
+
+.timer-bar {
+  height: 4px;
+  border-radius: 2px;
+  background: #ffffff22;
+  overflow: hidden;
+}
+
+.timer-bar i {
+  display: block;
+  height: 100%;
+  background: #9fd47a;
+  transition: width 0.5s linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timer[data-status='done'] .timer-pill {
+    animation: none;
+  }
+}
