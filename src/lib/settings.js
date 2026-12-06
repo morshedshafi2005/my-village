@@ -15,6 +15,7 @@ export const DEFAULTS = {
   calendar: false,
   life: true,
   daily: true,
+  prayer: true,
 };
 
 let current = DEFAULTS;

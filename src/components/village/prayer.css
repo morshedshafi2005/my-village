@@ -1,0 +1,121 @@
+.prayer {
+  position: absolute;
+  z-index: 10;
+  top: 244px; /* আবহাওয়া প্যানেলের নিচে */
+  right: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  text-align: right;
+  color: #fffde0;
+  text-shadow: 0 2px 12px #20352c88;
+}
+
+/* আবহাওয়া বন্ধ থাকলে ওপরে উঠে আসে */
+.prayer[data-high='true'] {
+  top: 28px;
+}
+
+.prayer-head {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+}
+
+.prayer-next {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 15px;
+}
+
+.prayer-next-name {
+  font-weight: 700;
+}
+
+.prayer-count {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.prayer-list {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+}
+
+.prayer-row {
+  display: grid;
+  grid-template-columns: 62px 74px;
+  gap: 8px;
+  text-align: right;
+  opacity: 0.7;
+}
+
+.prayer-row span:first-child {
+  text-align: left;
+}
+
+.prayer-row[data-next='true'] {
+  opacity: 1;
+  color: #cfeab0;
+}
+
+.prayer-row[data-cur='true'] {
+  opacity: 1;
+  font-weight: 700;
+}
+
+.prayer-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #9fd47a;
+  animation: prayer-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes prayer-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    scale: 0.8;
+  }
+  50% {
+    opacity: 1;
+    scale: 1.2;
+  }
+}
+
+.prayer-src {
+  margin-top: 4px;
+  font-size: 10px;
+  opacity: 0.55;
+}
+
+@media (max-width: 640px) {
+  .prayer {
+    top: 118px;
+    right: 18px;
+  }
+
+  .prayer[data-high='true'] {
+    top: 20px;
+  }
+
+  .prayer-list,
+  .prayer-src {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prayer-dot {
+    animation: none;
+  }
+}
