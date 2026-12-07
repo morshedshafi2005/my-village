@@ -1,6 +1,8 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
+import { LOCATION } from '@/lib/sun';
+import { CITIES, DEFAULT_CITY } from '@/lib/cities';
 
 const KEY = 'my-village-settings-v1';
 
@@ -17,11 +19,20 @@ export const DEFAULTS = {
   daily: true,
   prayer: true,
   timer: true,
+  city: DEFAULT_CITY,
 };
 
 let current = DEFAULTS;
 let loaded = false;
 const listeners = new Set();
+
+// বেছে নেওয়া শহরের স্থানাঙ্ক সূর্য, আবহাওয়া ও নামাজের হিসাবে বসানো
+function applyCity() {
+  const c =
+    CITIES.find((x) => x.id === current.city) ||
+    CITIES.find((x) => x.id === DEFAULT_CITY);
+  Object.assign(LOCATION, { name: c.name, lat: c.lat, lng: c.lng });
+}
 
 function load() {
   if (loaded || typeof window === 'undefined') return;
@@ -32,6 +43,7 @@ function load() {
   } catch {
     /* সেভ করা সেটিং না পড়া গেলে ডিফল্ট চলবে */
   }
+  applyCity();
 }
 
 function save() {
@@ -46,11 +58,13 @@ function save() {
 export function setSetting(key, value) {
   load();
   current = { ...current, [key]: value };
+  if (key === 'city') applyCity();
   save();
 }
 
 export function resetSettings() {
   current = DEFAULTS;
+  applyCity();
   save();
 }
 

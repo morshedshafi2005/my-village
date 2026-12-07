@@ -128,3 +128,22 @@
   max-height: calc(100svh - 120px);
   overflow-y: auto;
 }
+.settings-city {
+  margin-top: 2px;
+}
+
+.settings-select {
+  max-width: 150px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid #fffde033;
+  background: #ffffff14;
+  color: #fffde0;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.settings-select option {
+  background: #1b2b25;
+  color: #fffde0;
+}

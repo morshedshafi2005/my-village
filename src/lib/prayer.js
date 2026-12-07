@@ -19,7 +19,7 @@ export const PRAYERS = [
 ];
 
 const KEY = 'my-village-prayer-v1';
-const SIG = `${METHOD}-${SCHOOL}-${LOCATION.lat}-${LOCATION.lng}`;
+const sigNow = () => `${METHOD}-${SCHOOL}-${LOCATION.lat}-${LOCATION.lng}`;
 
 const pad = (n) => String(n).padStart(2, '0');
 const dayKey = ({ y, m, d }) => `${y}-${pad(m)}-${pad(d)}`;
@@ -49,7 +49,7 @@ async function ensure() {
   try {
     const raw = window.localStorage.getItem(KEY);
     const c = raw ? JSON.parse(raw) : null;
-    if (c && c.date === today && c.sig === SIG && c.times) {
+   if (c && c.date === today && c.sig === sigNow() && c.times) {
       state = { date: today, times: c.times, status: 'ok' };
       emit();
       return;
@@ -81,7 +81,7 @@ async function ensure() {
 
     state = { date: today, times, status: 'ok' };
     try {
-      window.localStorage.setItem(KEY, JSON.stringify({ date: today, sig: SIG, times }));
+      window.localStorage.setItem(KEY, JSON.stringify({ date: today, sig: sigNow(), times }));
     } catch {
       /* জমা করতে না পারলেও চলবে */
     }

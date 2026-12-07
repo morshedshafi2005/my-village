@@ -4,6 +4,7 @@ import './settings.css';
 import { useEffect, useRef, useState } from 'react';
 import { useSettings, setSetting, resetSettings } from '@/lib/settings';
 import { useNotes, addNote, MAX_NOTES } from '@/lib/notes';
+import { CITIES, DEFAULT_CITY } from '@/lib/cities';
 
 const ITEMS = [
   ['clock', 'ঘড়ি'],
@@ -45,9 +46,22 @@ export default function SettingsPanel() {
     setSetting('notes', true); // নোটস লুকানো থাকলে আগে চালু করো
     addNote();
   };
-    const onAddTodo = () => {
+
+  const onAddTodo = () => {
     setSetting('notes', true);
     addNote('todo');
+  };
+
+  // শহর বদলালে পাতা একবার রিলোড হয়, যাতে সূর্য, আবহাওয়া ও নামাজ নতুন শহরের জন্য আসে
+  const onCity = (e) => {
+    setSetting('city', e.target.value);
+    window.location.reload();
+  };
+
+  const onReset = () => {
+    const wasOtherCity = settings.city !== DEFAULT_CITY;
+    resetSettings();
+    if (wasOtherCity) window.location.reload();
   };
 
   return (
@@ -78,18 +92,32 @@ export default function SettingsPanel() {
             />
           </label>
 
+          <label className="settings-row settings-city">
+            <span>এলাকা</span>
+            <select
+              className="settings-select"
+              value={settings.city}
+              onChange={onCity}
+            >
+              {CITIES.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+          </label>
+
           <button
             type="button"
             className="settings-add"
             disabled={notes.length >= MAX_NOTES}
             onClick={onAddNote}
-
           >
             {notes.length >= MAX_NOTES
               ? `সর্বোচ্চ ${MAX_NOTES}টি নোট`
               : '+ নতুন স্টিকি নোট'}
           </button>
-         
+
           <button
             type="button"
             className="settings-add"
@@ -99,7 +127,7 @@ export default function SettingsPanel() {
             + নতুন টু-ডু তালিকা
           </button>
 
-          <button type="button" className="settings-reset" onClick={resetSettings}>
+          <button type="button" className="settings-reset" onClick={onReset}>
             সব চালু করো
           </button>
         </div>
