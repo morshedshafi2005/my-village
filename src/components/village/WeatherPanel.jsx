@@ -53,6 +53,14 @@ export default function WeatherPanel() {
               </div>
             ))}
           </div>
+                    <a
+            className="weather-credit"
+            href="https://open-meteo.com/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            তথ্য: Open-Meteo.com
+          </a>
         </section>
       )}
 

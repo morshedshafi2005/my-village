@@ -79,3 +79,21 @@
     display: none;
   }
 }
+.weather-credit {
+  margin-top: 6px;
+  font-size: 10px;
+  color: #fffde0;
+  opacity: 0.5;
+  text-decoration: none;
+}
+
+.weather-credit:hover {
+  opacity: 0.9;
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .weather-credit {
+    display: none;
+  }
+}
