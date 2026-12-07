@@ -50,3 +50,8 @@
     display: none;
   }
 }
+.clock-season {
+  letter-spacing: 0;
+  font-size: 12px;
+  font-weight: 600;
+}

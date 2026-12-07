@@ -1,54 +1,80 @@
+
 'use client';
 
 import { useEffect, useState } from 'react';
 import { fetchWeather, SUN_VISIBILITY } from '@/lib/weather';
+import { useSettings } from '@/lib/settings';
+import { CITIES, DEFAULT_CITY } from '@/lib/cities';
 
-// একটাই ডেটা সবাই ভাগ করে নেয় (সূর্য ও প্যানেল), তাই একবারই ফেচ হয়
-let state = { data: null, status: 'loading' };
-const listeners = new Set();
-let started = false;
+function withOverride(data) {
+  if (!data || typeof window === 'undefined') return data;
 
-function emit() {
-  listeners.forEach((fn) => fn(state));
-}
-
-async function load() {
-  try {
-    const data = await fetchWeather();
-    state = { data, status: 'ok' };
-  } catch {
-    state = { data: state.data, status: state.data ? 'ok' : 'error' };
-  }
-  emit();
-}
-
-function start() {
-  if (started) return;
-  started = true;
-  load();
-  setInterval(load, 15 * 60 * 1000); // প্রতি ১৫ মিনিটে হালনাগাদ
-}
-
-// টেস্টের জন্য: http://localhost:3000/?w=fog
-// মান: clear, partly, overcast, fog, rain, storm
-function withOverride(s) {
-  if (!s.data || typeof window === 'undefined') return s;
   const w = new URLSearchParams(window.location.search).get('w');
-  if (w && w in SUN_VISIBILITY) {
-    return { ...s, data: { ...s.data, condition: w } };
+
+  if (w && Object.prototype.hasOwnProperty.call(SUN_VISIBILITY, w)) {
+    return { ...data, condition: w };
   }
-  return s;
+
+  return data;
 }
 
 export function useWeather() {
-  const [s, setS] = useState(state);
+  const settings = useSettings();
+
+  const city =
+    CITIES.find((c) => c.id === settings.city) ||
+    CITIES.find((c) => c.id === DEFAULT_CITY);
+
+  const [state, setState] = useState({
+    data: null,
+    status: 'loading',
+  });
 
   useEffect(() => {
-    listeners.add(setS);
-    setS(state);
-    start();
-    return () => listeners.delete(setS);
-  }, []);
+    if (!city) return;
 
-  return withOverride(s);
+    let active = true;
+    let interval;
+
+    const load = async () => {
+      try {
+        const data = await fetchWeather(city);
+
+        if (active) {
+          setState({
+            data,
+            status: 'ok',
+          });
+        }
+      } catch (error) {
+        console.error('Weather fetch failed:', error);
+
+        if (active) {
+          setState((previous) => ({
+            data: previous.data,
+            status: previous.data ? 'ok' : 'error',
+          }));
+        }
+      }
+    };
+
+    setState({
+      data: null,
+      status: 'loading',
+    });
+
+    load();
+
+    interval = setInterval(load, 15 * 60 * 1000);
+
+    return () => {
+      active = false;
+      clearInterval(interval);
+    };
+  }, [city?.id, city?.lat, city?.lng]);
+
+  return {
+    ...state,
+    data: withOverride(state.data),
+  };
 }

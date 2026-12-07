@@ -1,9 +1,11 @@
+
 'use client';
 
 import { useEffect, useState } from 'react';
 import { getNow, getNightState } from '@/lib/night';
 import { useWeather } from '@/lib/useWeather';
 import { useSettings } from '@/lib/settings';
+import { CITIES, DEFAULT_CITY } from '@/lib/cities';
 
 // আকাশ কতটা পরিষ্কার: তারা ও চাঁদ কতটা দেখা যাবে
 const CLEARNESS = {
@@ -18,18 +20,31 @@ const CLEARNESS = {
 export function useNight() {
   const [state, setState] = useState(null);
   const { data } = useWeather();
-  const { weather } = useSettings();
+  const settings = useSettings();
+
+  const city =
+    CITIES.find((c) => c.id === settings.city) ||
+    CITIES.find((c) => c.id === DEFAULT_CITY);
 
   useEffect(() => {
-    const update = () => setState(getNightState(getNow()));
+    if (!city) return;
+
+    const update = () => {
+      setState(getNightState(getNow(), city));
+    };
+
     update();
+
     const id = setInterval(update, 30000);
     return () => clearInterval(id);
-  }, []);
+  }, [city?.id, city?.lat, city?.lng]);
 
   if (!state) return null;
 
   // আবহাওয়া বন্ধ বা ডেটা না থাকলে আকাশ পরিষ্কার ধরা হবে
-  const clearness = data && weather ? CLEARNESS[data.condition] : 1;
+  const clearness = data && settings.weather
+    ? CLEARNESS[data.condition]
+    : 1;
+
   return { ...state, clearness };
 }

@@ -36,3 +36,8 @@ export function banglaDate(y, m, d) {
   }
   return { day: days + 1, month, year };
 }
+export const SEASONS = ['গ্রীষ্ম', 'বর্ষা', 'শরৎ', 'হেমন্ত', 'শীত', 'বসন্ত'];
+
+// monthIndex: ০ = বৈশাখ ... ১১ = চৈত্র
+export const banglaSeason = (monthIndex) =>
+  SEASONS[Math.floor(monthIndex / 2)];

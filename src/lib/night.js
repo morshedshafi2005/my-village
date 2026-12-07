@@ -32,9 +32,16 @@ export function moonPhase(ms) {
   return p < 0 ? p + 1 : p;
 }
 
-export function getNightState(now) {
+export function getNightState(now, city) {
   const { y, m, d } = dhakaYMD(now);
-  const { sunrise, sunset } = getSunTimes(y, m, d);
+
+const { sunrise, sunset } = getSunTimes(
+  y,
+  m,
+  d,
+  city?.lat,
+  city?.lng
+);
   const t = now.getTime();
   const noon = (sunrise + sunset) / 2;
 

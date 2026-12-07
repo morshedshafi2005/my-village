@@ -3,14 +3,34 @@
 import './daily.css';
 import { useState } from 'react';
 import { useNight } from '@/lib/useNight';
+import { getNow } from '@/lib/night';
 import { useWeather } from '@/lib/useWeather';
 import { useSettings } from '@/lib/settings';
 
 /* ---------- সময়সূচি (ঢাকার ঘণ্টা: ৭.৫ = সকাল ৭:৩০, ১৬.৭৫ = বিকেল ৪:৪৫) ---------- */
-const RIDE_OUT = [7.0, 8.5]; // সাইকেলওয়ালা বাঁ থেকে ডানে যায়
-const RIDE_BACK = [15.75, 16.75]; // ডান থেকে বাঁয়ে ফেরে
 const STALL_OPEN = [6.5, 20.0]; // চায়ের দোকান রাত ৮টার পর বন্ধ
 const COWS_OUT = [7.0, 17.0]; // গরু মাঠে
+
+// এক পাশ থেকে অন্য পাশে যেতে সাইকেলের সময় (সেকেন্ড)
+const TRIP_SECONDS = 120;
+
+// সাইকেলের যাত্রা: [শুরুর সময়, দিক, জামার রঙ]
+// ltr = বাঁ থেকে ডানে, rtl = ডান থেকে বাঁয়ে
+// লাল জামার (#8a2f2a) লোক সকালে যায়, বিকেলে ফেরে। নতুন যাত্রা চাইলে এক লাইন বাড়াও।
+const TRIPS = [
+  ['07:05', 'ltr', '#3f6b8a'],
+  ['07:14', 'ltr', '#5a7a3a'],
+  ['07:26', 'ltr', '#8a2f2a'],
+  ['07:37', 'rtl', '#8a6a2f'],
+  ['07:48', 'ltr', '#6b3f7a'],
+  ['15:38', 'rtl', '#3f6b8a'],
+  ['15:56', 'rtl', '#8a2f2a'],
+  ['16:12', 'ltr', '#5a7a3a'],
+  ['16:31', 'rtl', '#6b3f7a'],
+].map(([t, dir, shirt]) => {
+  const [h, m] = t.split(':').map(Number);
+  return { id: t, start: h * 3600 + m * 60, dir, shirt };
+});
 
 const between = (h, [a, b]) => h >= a && h < b;
 
@@ -32,70 +52,102 @@ function useRainy() {
   );
 }
 
+// ঢাকার সময় সেকেন্ডে (মধ্যরাত থেকে)
+function dhakaSeconds(date) {
+  const p = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Dhaka',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(date);
+  const g = (t) => Number(p.find((x) => x.type === t).value);
+  return g('hour') * 3600 + g('minute') * 60 + g('second');
+}
+
 /* ---------- সাইকেলওয়ালা ---------- */
 
-function Cyclist({ dir, on }) {
-  // প্রতিবার আলাদা জায়গা থেকে শুরু, যাতে খোলামাত্র দেখা যায়
-  const [delay] = useState(() => -Math.floor(Math.random() * 60));
+function CyclistSvg() {
+  return (
+    <svg className="rider-svg" viewBox="0 0 60 40">
+      {/* পেছনের ঝুড়ি */}
+      <rect x="5" y="14" width="10" height="8" rx="1.5" fill="#c7a24a" />
+      {/* চাকা */}
+      <g fill="none" stroke="#2b2f2c" strokeWidth="1.6">
+        <circle cx="12" cy="30" r="8" />
+        <circle cx="46" cy="30" r="8" />
+      </g>
+      <g className="spokes" stroke="#2b2f2c" strokeWidth="0.7">
+        <line x1="5" y1="30" x2="19" y2="30" />
+        <line x1="12" y1="23" x2="12" y2="37" />
+      </g>
+      <g className="spokes" stroke="#2b2f2c" strokeWidth="0.7">
+        <line x1="39" y1="30" x2="53" y2="30" />
+        <line x1="46" y1="23" x2="46" y2="37" />
+      </g>
+      {/* ফ্রেম */}
+      <g fill="none" stroke="#3a4a52" strokeWidth="1.6" strokeLinecap="round">
+        <path d="M12 30 L28 30 L22 17 Z" />
+        <path d="M22 17 L40 17 L28 30" />
+        <path d="M40 17 L46 30" />
+        <path d="M40 17 L42 13 L45 13" />
+      </g>
+      {/* পা */}
+      <path
+        className="leg"
+        d="M23 15 L31 21 L28 31"
+        fill="none"
+        stroke="#3a3a3a"
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* শরীর, হাত, মাথা */}
+      <path
+        d="M23 15 L33 5"
+        fill="none"
+        stroke="var(--shirt)"
+        strokeWidth="4.4"
+        strokeLinecap="round"
+      />
+      <path
+        d="M33 6 L43 13"
+        fill="none"
+        stroke="var(--shirt)"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+      />
+      <circle cx="35.5" cy="2.6" r="3.2" fill="#b88a66" />
+      <path d="M32.6 2.2 Q35.5 -2 38.4 2.2 Z" fill="#e9e3d0" />
+    </svg>
+  );
+}
+
+// একটি যাত্রা: শুরুর সময় থেকে ঠিক কতটুকু পথ পেরিয়েছে সেখান থেকে শুরু
+function Rider({ trip }) {
+  const [elapsed] = useState(() =>
+    Math.max(0, dhakaSeconds(getNow()) - trip.start)
+  );
 
   return (
     <div
-      className={`rider rider-${dir}`}
-      data-on={on}
-      style={{ animationDelay: `${delay}s`, '--shirt': '#8a2f2a' }}
+      className={`trip trip-${trip.dir}`}
+      style={{
+        animationDuration: `${TRIP_SECONDS}s`,
+        animationDelay: `-${elapsed}s`,
+        '--shirt': trip.shirt,
+      }}
     >
-      <svg className="rider-svg" viewBox="0 0 60 40">
-        {/* পেছনের ঝুড়ি */}
-        <rect x="5" y="14" width="10" height="8" rx="1.5" fill="#c7a24a" />
-        {/* চাকা */}
-        <g fill="none" stroke="#2b2f2c" strokeWidth="1.6">
-          <circle cx="12" cy="30" r="8" />
-          <circle cx="46" cy="30" r="8" />
-        </g>
-        <g className="spokes" stroke="#2b2f2c" strokeWidth="0.7">
-          <line x1="5" y1="30" x2="19" y2="30" />
-          <line x1="12" y1="23" x2="12" y2="37" />
-        </g>
-        <g className="spokes" stroke="#2b2f2c" strokeWidth="0.7">
-          <line x1="39" y1="30" x2="53" y2="30" />
-          <line x1="46" y1="23" x2="46" y2="37" />
-        </g>
-        {/* ফ্রেম */}
-        <g fill="none" stroke="#3a4a52" strokeWidth="1.6" strokeLinecap="round">
-          <path d="M12 30 L28 30 L22 17 Z" />
-          <path d="M22 17 L40 17 L28 30" />
-          <path d="M40 17 L46 30" />
-          <path d="M40 17 L42 13 L45 13" />
-        </g>
-        {/* পা */}
-        <path
-          className="leg"
-          d="M23 15 L31 21 L28 31"
-          fill="none"
-          stroke="#3a3a3a"
-          strokeWidth="3"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        {/* শরীর, হাত, মাথা */}
-        <path
-          d="M23 15 L33 5"
-          fill="none"
-          stroke="var(--shirt)"
-          strokeWidth="4.4"
-          strokeLinecap="round"
-        />
-        <path
-          d="M33 6 L43 13"
-          fill="none"
-          stroke="var(--shirt)"
-          strokeWidth="2.6"
-          strokeLinecap="round"
-        />
-        <circle cx="35.5" cy="2.6" r="3.2" fill="#b88a66" />
-        <path d="M32.6 2.2 Q35.5 -2 38.4 2.2 Z" fill="#e9e3d0" />
-      </svg>
+      <CyclistSvg />
     </div>
+  );
+}
+
+function Riders({ hour, rainy }) {
+  if (rainy) return null;
+  const sec = hour * 3600;
+  return TRIPS.filter((t) => sec >= t.start && sec < t.start + TRIP_SECONDS).map(
+    (t) => <Rider key={t.id} trip={t} />
   );
 }
 
@@ -275,9 +327,10 @@ function Cow() {
 }
 
 // [x, y (গোড়া), প্রস্থ px, উল্টো মুখ, শরীরের রঙ, দাগ, পা]
+// নারকেল গাছের (৫৮%) কাণ্ড ঢাকা না পড়তে গরু দুটি একটু বাঁয়ে সরানো
 const HERD = [
-  ['47%', '66.4%', 64, false, '#e6dcc4', '#8a5a3a', '#d2c6a8'],
-  ['53.5%', '68.2%', 70, true, '#8a6246', '#e0d2b4', '#6e4c36'],
+  ['45.5%', '66.4%', 64, false, '#e6dcc4', '#8a5a3a', '#d2c6a8'],
+  ['51.5%', '68.2%', 70, true, '#8a6246', '#e0d2b4', '#6e4c36'],
 ];
 
 function Cows({ on }) {
@@ -321,8 +374,7 @@ export function RoadLife() {
     <div className="road-life" aria-hidden="true">
       <Cows on={between(h, COWS_OUT) && !rainy} />
       <Stall open={open} people={people} />
-      <Cyclist dir="ltr" on={between(h, RIDE_OUT) && !rainy} />
-      <Cyclist dir="rtl" on={between(h, RIDE_BACK) && !rainy} />
+      <Riders hour={h} rainy={rainy} />
     </div>
   );
 }

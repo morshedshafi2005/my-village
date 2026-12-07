@@ -369,51 +369,6 @@ body {
   transform: scale(.95);
 }
 
-/* Palm trees */
-
-.palm {
-  position: absolute;
-  bottom: 10%;
-  width: 12px;
-  height: 100px;
-}
-
-.palm-one {
-  left: 8%;
-  transform: scale(.9);
-}
-
-.palm-two {
-  right: 8%;
-  transform: scale(.7);
-}
-
-.palm i {
-  position: absolute;
-  bottom: 0;
-  left: 5px;
-  height: 95px;
-  width: 4px;
-  background: #625f43;
-  transform: rotate(4deg);
-}
-
-.palm b,
-.palm span {
-  position: absolute;
-  top: 0;
-  left: -27px;
-  width: 62px;
-  height: 35px;
-  border-radius: 100% 0;
-  border-top: 8px solid #3f654b;
-  transform: rotate(-18deg);
-}
-
-.palm span {
-  transform: rotate(55deg);
-  border-color: #527653;
-}
 
 /* =================================
    PADDY FIELDS

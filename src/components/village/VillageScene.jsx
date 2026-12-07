@@ -23,19 +23,7 @@ import {
   BetelNutPalm,
   BambooGrove,
 } from '@/components/village/Vegetation';
-function Bird({ className = '' }) {
-  return (
-    <svg className={`bird ${className}`} viewBox="0 0 48 20" aria-hidden="true">
-      <path
-        d="M2 15 Q12 1 23 12 Q34 1 46 15"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
+
 
 function House({ className = '' }) {
   return (

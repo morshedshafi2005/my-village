@@ -420,3 +420,52 @@
     animation: none;
   }
 }
+/* ---------- সময়ভিত্তিক সাইকেল যাত্রা (একবারই পেরোয়) ---------- */
+
+.trip {
+  position: absolute;
+  left: 0;
+  top: 76.3%; /* রাস্তার ওপর বসতে না মিললে এই সংখ্যা বদলাও */
+  width: 46px;
+  margin-top: -30px;
+  animation-timing-function: linear;
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+  will-change: translate;
+}
+
+.trip-ltr {
+  animation-name: trip-ltr;
+}
+
+.trip-rtl {
+  animation-name: trip-rtl;
+}
+
+.trip-rtl .rider-svg {
+  transform: scaleX(-1);
+}
+
+@keyframes trip-ltr {
+  from {
+    translate: -6vw 0;
+  }
+  to {
+    translate: 106vw 0;
+  }
+}
+
+@keyframes trip-rtl {
+  from {
+    translate: 106vw 0;
+  }
+  to {
+    translate: -6vw 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trip {
+    display: none;
+  }
+}

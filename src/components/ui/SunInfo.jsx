@@ -1,8 +1,9 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { getSunTimes, dhakaYMD, LOCATION } from '@/lib/sun';
-
+import { getSunTimes, dhakaYMD } from '@/lib/sun';
+import { useSettings } from '@/lib/settings';
+import { CITIES, DEFAULT_CITY } from '@/lib/cities';
 const toBn = (n) => String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
 
 function formatTime(ms) {
@@ -23,26 +24,35 @@ function formatDuration(ms) {
 
 export default function SunInfo() {
   const [info, setInfo] = useState(null);
+  const settings = useSettings();
 
+  const city =
+    CITIES.find((c) => c.id === settings.city) ||
+    CITIES.find((c) => c.id === DEFAULT_CITY);
   useEffect(() => {
+    if (!city) return;
+
     const update = () => {
       const { y, m, d } = dhakaYMD(new Date());
-      const { sunrise, sunset } = getSunTimes(y, m, d);
+      const { sunrise, sunset } = getSunTimes(y, m, d, city.lat, city.lng);
+
       setInfo({
         sunrise: formatTime(sunrise),
         sunset: formatTime(sunset),
         daylight: formatDuration(sunset - sunrise),
       });
     };
+
     update();
+
     const id = setInterval(update, 10 * 60 * 1000);
     return () => clearInterval(id);
-  }, []);
+  }, [city?.id, city?.lat, city?.lng]);
 
   if (!info) return null;
 
   return (
-    <div className="sun-info" aria-label={`${LOCATION.name}-এর সূর্যোদয় ও সূর্যাস্ত`}>
+    <div className="sun-info" aria-label={`${city?.name}-এর সূর্যোদয় ও সূর্যাস্ত`}>
       <div className="sun-row">
         <span className="sun-key">সূর্যোদয়</span>
         <span>{info.sunrise}</span>

@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import './datelines.css';
+import { dhakaYMD } from '@/lib/sun';
+import { banglaDate, BN_MONTHS, bn } from '@/lib/bangla';
 
 const TZ = 'Asia/Dhaka';
 
@@ -9,49 +11,13 @@ const TZ = 'Asia/Dhaka';
 // ইসলামিক ফাউন্ডেশনের তারিখের সাথে না মিললে এই সংখ্যা বদলাও (-1, 0 বা +1)।
 const HIJRI_OFFSET_DAYS = -1;
 
-const BN_MONTHS = [
-  'বৈশাখ', 'জ্যৈষ্ঠ', 'আষাঢ়', 'শ্রাবণ', 'ভাদ্র', 'আশ্বিন',
-  'কার্তিক', 'অগ্রহায়ণ', 'পৌষ', 'মাঘ', 'ফাল্গুন', 'চৈত্র',
-];
-
-const toBn = (n) =>
-  String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
-
-// ঢাকার বর্তমান তারিখ (year, month 1-12, day)
-function dhakaParts(date) {
-  const p = new Intl.DateTimeFormat('en-CA', {
-    timeZone: TZ,
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).formatToParts(date);
-  const get = (t) => Number(p.find((x) => x.type === t).value);
-  return { y: get('year'), m: get('month'), d: get('day') };
+function banglaText(date) {
+  const { y, m, d } = dhakaYMD(date);
+  const b = banglaDate(y, m, d);
+  return `${bn(b.day)} ${BN_MONTHS[b.month]} ${bn(b.year)}`;
 }
 
-const isLeap = (y) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
-
-// বাংলাদেশের সংশোধিত পঞ্জিকা: ১ বৈশাখ = ১৪ এপ্রিল
-function banglaDate({ y, m, d }) {
-  const newYear = Date.UTC(y, 3, 14);
-  const today = Date.UTC(y, m - 1, d);
-  const banglaYear = today >= newYear ? y - 593 : y - 594;
-  const start = today >= newYear ? newYear : Date.UTC(y - 1, 3, 14);
-  let days = Math.round((today - start) / 86400000); // ০ থেকে শুরু
-
-  // ফাল্গুন লিপ ইয়ারে ৩১ দিন (গ্রেগরিয়ান ফেব্রুয়ারি ২৯ পড়লে)
-  const gYearOfFalgun = banglaYear + 594;
-  const lengths = [31, 31, 31, 31, 31, 30, 30, 30, 30, 30, isLeap(gYearOfFalgun) ? 31 : 30, 30];
-
-  let month = 0;
-  while (days >= lengths[month]) {
-    days -= lengths[month];
-    month += 1;
-  }
-  return `${toBn(days + 1)} ${BN_MONTHS[month]} ${toBn(banglaYear)}`;
-}
-
-function hijriDate(date) {
+function hijriText(date) {
   const shifted = new Date(date.getTime() + HIJRI_OFFSET_DAYS * 86400000);
   const parts = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {
     timeZone: TZ,
@@ -63,7 +29,7 @@ function hijriDate(date) {
   return `${get('day')} ${get('month')} ${get('year')} AH`;
 }
 
-function englishDate(date) {
+function englishText(date) {
   return new Intl.DateTimeFormat('en-GB', {
     timeZone: TZ,
     weekday: 'long',
@@ -86,9 +52,9 @@ export default function DateLines() {
 
   return (
     <div className="date-lines">
-      <div className="date-line date-bn">{banglaDate(dhakaParts(now))}</div>
-            <div className="date-line date-ar">{hijriDate(now)}</div>
-      <div className="date-line date-en">{englishDate(now)}</div>
+      <div className="date-line date-bn">{banglaText(now)}</div>
+      <div className="date-line date-ar">{hijriText(now)}</div>
+      <div className="date-line date-en">{englishText(now)}</div>
     </div>
   );
 }

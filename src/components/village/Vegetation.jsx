@@ -8,11 +8,12 @@ export function CoconutPalm({ className = "", style }) {
       viewBox="0 0 120 220"
       aria-hidden="true"
     >
-            <path
-        d="M31 238 C30 180 32 110 30 50"
+                  <path
+        className="coco-trunk"
+        d="M62 218 C58 170 68 120 56 62"
         fill="none"
-        stroke="#8a8f6a"
-        strokeWidth="6.5"
+        stroke="#6b5a3e"
+        strokeWidth="7"
         strokeLinecap="round"
       />
       <path

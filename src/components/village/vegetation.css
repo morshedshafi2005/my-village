@@ -69,3 +69,12 @@
     max-height: 20vw;
   }
 }
+/* দূরের নারকেলের কাণ্ড ছোট পর্দায় মিলিয়ে যাচ্ছিল, তাই মোটা ও গাঢ় */
+.veg-far .coco-trunk {
+  stroke-width: 13px;
+  stroke: #5b4a32;
+}
+
+.veg-mid .coco-trunk {
+  stroke-width: 9px;
+}
