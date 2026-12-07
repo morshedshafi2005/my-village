@@ -3,31 +3,26 @@
 
 import { useEffect, useState } from 'react';
 import { getSunTimes, dhakaYMD } from '@/lib/sun';
+import { getNow } from '@/lib/night';
+import { useWeather } from '@/lib/useWeather';
+import { SUN_VISIBILITY } from '@/lib/weather';
 import { useSettings } from '@/lib/settings';
 import { CITIES, DEFAULT_CITY } from '@/lib/cities';
 
-const toBn = (n) => String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
+const lerp = (a, b, t) => Math.round(a + (b - a) * t);
 
-function formatTime(ms) {
-  const parts = new Intl.DateTimeFormat('en-US', {
-    timeZone: 'Asia/Dhaka',
-    hour: 'numeric',
-    minute: '2-digit',
-    hour12: true,
-  }).formatToParts(new Date(ms));
-
-  const get = (t) => parts.find((p) => p.type === t).value;
-  return `${toBn(get('hour'))}:${toBn(get('minute'))} ${get('dayPeriod')}`;
+function sunColor(e) {
+  const t = Math.min(1, e * 3);
+  const low = [240, 150, 90];
+  const high = [245, 215, 155];
+  return `rgb(${lerp(low[0], high[0], t)}, ${lerp(low[1], high[1], t)}, ${lerp(low[2], high[2], t)})`;
 }
 
-function formatDuration(ms) {
-  const total = Math.round(ms / 60000);
-  return `${toBn(Math.floor(total / 60))} ঘণ্টা ${toBn(total % 60)} মিনিট`;
-}
-
-export default function SunInfo() {
-  const [info, setInfo] = useState(null);
+export default function Sun() {
+  const [progress, setProgress] = useState(null);
+  const { data } = useWeather();
   const settings = useSettings();
+  const weatherOn = settings.weather;
 
   const city =
     CITIES.find((c) => c.id === settings.city) ||
@@ -37,47 +32,40 @@ export default function SunInfo() {
     if (!city) return;
 
     const update = () => {
-      const { y, m, d } = dhakaYMD(new Date());
-
+      const now = getNow();
+      const { y, m, d } = dhakaYMD(now);
       const { sunrise, sunset } = getSunTimes(
-        y,
-        m,
-        d,
-        city.lat,
-        city.lng
+        y, m, d, city.lat, city.lng
       );
-
-      setInfo({
-        sunrise: formatTime(sunrise),
-        sunset: formatTime(sunset),
-        daylight: formatDuration(sunset - sunrise),
-      });
+      setProgress((now.getTime() - sunrise) / (sunset - sunrise));
     };
 
     update();
-
-    const id = setInterval(update, 10 * 60 * 1000);
+    const id = setInterval(update, 30000);
     return () => clearInterval(id);
   }, [city?.id, city?.lat, city?.lng]);
 
-  if (!info) return null;
+  if (progress === null) return null;
+
+  const isUp = progress >= 0 && progress <= 1;
+  const elevation = isUp ? Math.sin(Math.PI * progress) : 0;
+
+  const weatherVisibility =
+    data && weatherOn ? SUN_VISIBILITY[data.condition] : 1;
 
   return (
-    <div className="sun-info" aria-label={`${city?.name || 'শহর'}-এর সূর্যোদয় ও সূর্যাস্ত`}>
-      <div className="sun-row">
-        <span className="sun-key">সূর্যোদয়</span>
-        <span>{info.sunrise}</span>
-      </div>
-
-      <div className="sun-row">
-        <span className="sun-key">সূর্যাস্ত</span>
-        <span>{info.sunset}</span>
-      </div>
-
-      <div className="sun-row">
-        <span className="sun-key">দিনের দৈর্ঘ্য</span>
-        <span>{info.daylight}</span>
-      </div>
-    </div>
+    <div
+      className="sun-disc"
+      style={{
+        left: `${8 + 84 * Math.min(1, Math.max(0, progress))}%`,
+        right: 'auto',
+        top: `${84 - 72 * elevation}%`,
+        transform: 'translateX(-50%)',
+        background: sunColor(elevation),
+        opacity: isUp ? weatherVisibility : 0,
+        transition:
+          'left 30s linear, top 30s linear, opacity 2s ease, background 30s linear',
+      }}
+    />
   );
 }
