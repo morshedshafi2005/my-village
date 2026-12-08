@@ -78,3 +78,8 @@
 .veg-mid .coco-trunk {
   stroke-width: 9px;
 }
+/* দূর ও মাঝের স্তরে গাঁটের দাগ কুয়াশায় ভাসে, তাই বন্ধ */
+.veg-far path[stroke-dasharray],
+.veg-mid path[stroke-dasharray] {
+  display: none;
+}

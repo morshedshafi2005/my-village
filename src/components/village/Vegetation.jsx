@@ -50,12 +50,21 @@ export function BetelNutPalm({ className = "", style }) {
       viewBox="0 0 60 240"
       aria-hidden="true"
     >
+      {/* কাণ্ড: দাগ ছাড়া, ক্ষেতের সবুজের সামনেও ফুটে থাকার মতো গাঢ় */}
       <path
         d="M31 238 C30 180 32 110 30 50"
         fill="none"
-        stroke="#8a8f6a"
-        strokeWidth="4"
+        stroke="#6a5a3e"
+        strokeWidth="6.5"
         strokeLinecap="round"
+      />
+      <path
+        d="M29 238 C28 180 30 110 28 50"
+        fill="none"
+        stroke="#8a7a58"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        opacity="0.7"
       />
       <g fill="none" stroke="#3a5a2a" strokeWidth="3.5" strokeLinecap="round">
         <path d="M30 50 Q12 36 2 52" />
