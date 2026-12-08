@@ -1,0 +1,18 @@
+/*
+  ঋতু অনুযায়ী রঙ বদলানোর জায়গা।
+
+  .village-scene-এ data-season="hemonto|shit|..." বসে (SeasonProps.jsx থেকে)।
+  নতুন ঋতুর রঙ এখানে এমন নিয়মে লিখবে:
+
+  .village-scene[data-season='borsha'] .field-layer { background: ... }
+  .village-scene[data-season='borsha'] .paddy-gold { filter: hue-rotate(...) }
+
+  হেমন্ত ও শীতের চেহারা এখনকার CSS-এই আছে, তাই এখানে কিছু লাগে না।
+*/
+
+.season-props {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}

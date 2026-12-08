@@ -14,6 +14,7 @@ import { FlyingBirds, HouseSmoke, Dew } from '@/components/village/Life';
 import { RoadLife, StallGlow } from '@/components/village/Daily';
 import PrayerPanel from '@/components/village/PrayerPanel';
 import TimerWidget from '@/components/ui/TimerWidget';
+import SeasonProps from '@/components/village/SeasonProps';
 import WeatherSky, {
   WeatherRain,
   PondRipples,
@@ -146,7 +147,7 @@ export default function VillageScene() {
         />
         <BambooGrove style={{ right: '-2%', height: '36svh', animationDelay: '-5s' }} />
       </div>
-
+      <SeasonProps />
       {/* Atmosphere */}
             <NightShade />
             <HouseLights />

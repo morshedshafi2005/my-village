@@ -10,16 +10,28 @@ const smooth = (v) => {
   return x * x * (3 - 2 * x);
 };
 
-// টেস্টের জন্য: http://localhost:3000/?t=22:00 (ঢাকার সময়)
+// টেস্টের জন্য ঠিকানার শেষে:
+//   ?t=22:00        ঢাকার সময় বদলায়
+//   ?d=2027-02-20   তারিখ বদলায় (সময় আসলটাই থাকে)
+//   ?t=22:00&d=2027-02-20  দুটিই
 export function getNow() {
   if (typeof window !== 'undefined') {
-    const q = new URLSearchParams(window.location.search).get('t');
-    const match = q && /^(\d{1,2}):(\d{2})$/.exec(q);
-    if (match) {
-      const { y, m, d } = dhakaYMD(new Date());
-      return new Date(
-        Date.UTC(y, m - 1, d, Number(match[1]) - 6, Number(match[2]))
-      );
+    const params = new URLSearchParams(window.location.search);
+    const t = params.get('t');
+    const d = params.get('d');
+    const tm = t && /^(\d{1,2}):(\d{2})$/.exec(t);
+    const dm = d && /^(\d{4})-(\d{2})-(\d{2})$/.exec(d);
+
+    if (tm || dm) {
+      const real = new Date();
+      const today = dhakaYMD(real);
+      const y = dm ? Number(dm[1]) : today.y;
+      const m = dm ? Number(dm[2]) : today.m;
+      const day = dm ? Number(dm[3]) : today.d;
+      // ঢাকা = UTC+6 (দিনের আলো সাশ্রয় নেই)
+      const hour = tm ? Number(tm[1]) : (real.getUTCHours() + 6) % 24;
+      const minute = tm ? Number(tm[2]) : real.getUTCMinutes();
+      return new Date(Date.UTC(y, m - 1, day, hour - 6, minute));
     }
   }
   return new Date();
