@@ -3,6 +3,7 @@
 import './seasons.css';
 import { useEffect, useRef, useState } from 'react';
 import { getSeason } from '@/lib/season';
+import Khejur from '@/components/village/Khejur';
 
 export function useSeason() {
   const [season, setSeason] = useState(null);
@@ -38,7 +39,10 @@ export default function SeasonProps() {
       hidden={!season}
       aria-hidden="true"
     >
-      {/* এখানে ঋতুর বিশেষ সাজ যোগ হবে: শীতে খেজুর গাছ, বসন্তে ফুল, শরতে কাশফুল… */}
+      {/* শীত (পৌষ-মাঘ): খেজুর গাছ, রসের হাঁড়ি ও গাছি */}
+      {season && season.key === 'shit' && <Khejur />}
+
+      {/* বসন্তে ফুল, শরতে কাশফুল… এখানে যোগ হবে */}
     </div>
   );
 }

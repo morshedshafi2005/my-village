@@ -1,0 +1,210 @@
+.khejur {
+  position: absolute;
+  left: 26.5%; /* চায়ের দোকানের ডানে। সরাতে চাইলে এই সংখ্যা বদলাও */
+  top: 71.2%; /* রাস্তার ওপরের কিনারা */
+  width: 80px;
+  height: 170px;
+  transform: translateY(-100%) scale(var(--k,1.0));
+  transform-origin: 0 100%;
+  pointer-events: none;
+}
+
+.khejur-scope {
+  position: absolute;
+  inset: 0;
+}
+
+.khejur-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.khejur-crown {
+  transform-box: view-box;
+  transform-origin: 40px 44px;
+  animation: khejur-sway 8s ease-in-out infinite alternate;
+}
+
+@keyframes khejur-sway {
+  from {
+    rotate: -1.2deg;
+  }
+  to {
+    rotate: 1.2deg;
+  }
+}
+
+/* ---------- গাছি (একটি ট্রিপ = ১০ মিনিটের জানালা) ---------- */
+
+/* হাত কাণ্ডের গায়ে লেগে থাকে: কাণ্ডের ডান কিনারা নিচে ৪৯, ওপরে ৪৫ */
+.gachi {
+  position: absolute;
+  left: 46px;
+  bottom: 2px;
+  width: 16px;
+  height: 30px;
+  animation-name: gachi-trip;
+  animation-duration: 600s;
+  animation-timing-function: linear;
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+  animation-delay: var(--delay, 0s);
+  will-change: translate;
+}
+
+.gachi-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/*
+  ০–৬%      হেঁটে আসে
+  ৬–৩৪%     গাছে ওঠে (কাণ্ড সরু হয়, তাই সামান্য বাঁয়ে সরে)
+  ৩৪–৪০%    ওপরে হাঁড়ি বাঁধে/খোলে (হাতবদল ৩৭%-এ)
+  ৪০–৫৫%    নেমে আসে (দেড় মিনিট)
+  ৫৫–৬৩%    হেঁটে চলে যায়, তারপর মিলিয়ে যায়
+*/
+@keyframes gachi-trip {
+  0% {
+    translate: 90px 0;
+    opacity: 0;
+  }
+  1.5% {
+    opacity: 1;
+  }
+  6% {
+    translate: 0 0;
+  }
+  34% {
+    translate: -3px -92px;
+  }
+  40% {
+    translate: -3px -92px;
+  }
+  55% {
+    translate: 0 0;
+    opacity: 1;
+  }
+  63% {
+    translate: 90px 0;
+    opacity: 1;
+  }
+  65%,
+  100% {
+    translate: 90px 0;
+    opacity: 0;
+  }
+}
+
+/* ---------- হাঁড়ি: গাছির কোমরে ও গাছে, একই ঘড়ি, মাঝে ফাঁক নেই ---------- */
+
+.gachi-pot {
+  position: absolute;
+  left: 13px; /* গাছির ডান পাশে, গাছ থেকে দূরে */
+  top: 16px; /* কোমরের নিচে ঝুলছে */
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #a45f3d;
+  animation-duration: 600s;
+  animation-timing-function: linear;
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+  animation-delay: var(--delay, 0s);
+}
+
+/* কোমর থেকে হাঁড়ি পর্যন্ত দড়ি */
+.gachi-pot::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: -1px;
+  width: 6px;
+  height: 1px;
+  background: #6b5a3a;
+  transform: rotate(14deg);
+  transform-origin: 100% 50%;
+}
+
+/* বিকেল: ওঠার সময় হাতে হাঁড়ি, ৩৫–৩৮%-এ গাছে হাতবদল (ধীরে মিলায়) */
+.gachi-pm .gachi-pot {
+  animation-name: gpot-pm;
+}
+
+/* ভোর: ৩৫–৩৮%-এ হাঁড়ি খুলে হাতে নেয় (ধীরে ফোটে) */
+.gachi-am .gachi-pot {
+  animation-name: gpot-am;
+}
+
+@keyframes gpot-pm {
+  0%,
+  35% {
+    opacity: 1;
+  }
+  38%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes gpot-am {
+  0%,
+  35% {
+    opacity: 0;
+  }
+  38%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/* গাছের হাঁড়ি */
+.khejur-pot-pm {
+  opacity: 0;
+  animation: tpot-pm 600s linear both;
+  animation-delay: var(--delay, 0s);
+}
+
+.khejur-pot-am {
+  animation: tpot-am 600s linear both;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes tpot-pm {
+  0%,
+  35% {
+    opacity: 0;
+  }
+  38%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes tpot-am {
+  0%,
+  35% {
+    opacity: 1;
+  }
+  38%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .khejur {
+    --k: 0.85;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gachi {
+    display: none;
+  }
+  .khejur-crown {
+    animation: none;
+  }
+}
