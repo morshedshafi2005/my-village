@@ -17,6 +17,7 @@ const ITEMS = [
   ['calendar', 'মিনি ক্যালেন্ডার'],
   ['life', 'পাখি, ধোঁয়া ও শিশির'],
   ['daily', 'সাইকেল, গরু ও চায়ের দোকান'],
+  ['sound', 'শব্দ'],
 ];
 
 export default function SettingsPanel() {
@@ -81,6 +82,21 @@ export default function SettingsPanel() {
               />
             </label>
           ))}
+
+          <label className="settings-row settings-volume">
+            <span>আওয়াজ</span>
+            <input
+              type="range"
+              className="settings-range"
+              min="0"
+              max="100"
+              step="5"
+              value={Math.round(settings.volume * 100)}
+              onChange={(e) =>
+                setSetting('volume', Number(e.target.value) / 100)
+              }
+            />
+          </label>
 
           <label className="settings-row settings-focus">
             <span>ফোকাস মোড (শুধু দৃশ্য)</span>

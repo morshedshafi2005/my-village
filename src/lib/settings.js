@@ -19,6 +19,8 @@ export const DEFAULTS = {
   daily: true,
   prayer: true,
   timer: true,
+  sound: true,
+  volume: 0.6,
   city: DEFAULT_CITY,
 };
 

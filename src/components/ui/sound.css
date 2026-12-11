@@ -1,0 +1,35 @@
+.sound-btn {
+  position: absolute;
+  z-index: 12;
+  left: calc(50% - 65px); /* সেটিং বাটনের বাঁ পাশে */
+  bottom: 22px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #fffde044;
+  background: #1d2e2788;
+  color: #fffde0;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  opacity: 0.55;
+  transition: opacity 0.2s;
+}
+
+.sound-btn:hover,
+.sound-btn:focus-visible,
+.sound-btn[data-on='true'] {
+  opacity: 1;
+}
+
+.settings-volume {
+  gap: 12px;
+}
+
+.settings-range {
+  flex: 1;
+  max-width: 150px;
+  accent-color: #6f9a55;
+  cursor: pointer;
+}

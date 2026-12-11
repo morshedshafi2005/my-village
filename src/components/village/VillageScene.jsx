@@ -15,6 +15,7 @@ import { RoadLife, StallGlow } from '@/components/village/Daily';
 import PrayerPanel from '@/components/village/PrayerPanel';
 import TimerWidget from '@/components/ui/TimerWidget';
 import SeasonProps from '@/components/village/SeasonProps';
+import SoundControl from '@/components/ui/SoundControl';
 import WeatherSky, {
   WeatherRain,
   PondRipples,
@@ -161,6 +162,7 @@ export default function VillageScene() {
         <PrayerPanel />
         <TimerWidget />
             <SettingsPanel />
+               <SoundControl />
             <StickyNotes />
       <MiniCalendar />
       <div className="scene-note">

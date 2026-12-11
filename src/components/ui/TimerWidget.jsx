@@ -13,7 +13,7 @@ import {
 } from '@/lib/timer';
 import { useSettings } from '@/lib/settings';
 
-const PRESETS = [5, 10, 25, 45];
+const PRESETS = [5, 10, 25, 45, 60, 120];
 
 const toBn = (n) => String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
 const toEn = (s) => s.replace(/[০-৯]/g, (d) => '০১২৩৪৫৬৭৮৯'.indexOf(d));
@@ -25,6 +25,18 @@ function fmt(ms) {
   const sec = s % 60;
   const p = (n) => String(n).padStart(2, '0');
   return toBn(`${h ? `${h}:` : ''}${p(m)}:${p(sec)}`);
+}
+
+// ২০০ মিনিট → "৩ ঘণ্টা ২০ মিনিট"
+function durText(min) {
+  const h = Math.floor(min / 60);
+  const m = min % 60;
+  if (h === 0) return `${toBn(m)} মিনিট`;
+  return m === 0 ? `${toBn(h)} ঘণ্টা` : `${toBn(h)} ঘণ্টা ${toBn(m)} মিনিট`;
+}
+
+function presetLabel(m) {
+  return m >= 60 ? `${toBn(m / 60)} ঘণ্টা` : `${toBn(m)} মি`;
 }
 
 function ClockIcon() {
@@ -93,15 +105,20 @@ export default function TimerWidget() {
         ? 'সময় শেষ!'
         : fmt(remaining);
 
+  // নিজে লেখা মিনিটের হিসাব
+  const typed = custom.trim();
+  const parsed = Math.round(Number(toEn(typed)));
+  const valid =
+    typed !== '' && Number.isFinite(parsed) && parsed >= 1 && parsed <= MAX_MINUTES;
+
   const startPreset = (m) => {
     startTimer(m);
     setOpen(false);
   };
 
   const startCustom = () => {
-    const v = Math.round(Number(toEn(custom.trim())));
-    if (!Number.isFinite(v) || v < 1 || v > MAX_MINUTES) return;
-    startTimer(v);
+    if (!valid) return;
+    startTimer(parsed);
     setCustom('');
     setOpen(false);
   };
@@ -131,7 +148,7 @@ export default function TimerWidget() {
                     className="timer-chip"
                     onClick={() => startPreset(m)}
                   >
-                    {toBn(m)} মি
+                    {presetLabel(m)}
                   </button>
                 ))}
               </div>
@@ -139,7 +156,7 @@ export default function TimerWidget() {
                 <input
                   className="timer-input"
                   inputMode="numeric"
-                  placeholder={`নিজে লিখুন (১–${toBn(MAX_MINUTES)})`}
+                  placeholder={`মিনিট লিখুন (সর্বোচ্চ ${toBn(MAX_MINUTES)})`}
                   aria-label="মিনিট"
                   value={custom}
                   onChange={(e) => setCustom(e.target.value)}
@@ -147,10 +164,23 @@ export default function TimerWidget() {
                     if (e.key === 'Enter' && !e.nativeEvent.isComposing) startCustom();
                   }}
                 />
-                <button type="button" className="timer-go" onClick={startCustom}>
+                <button
+                  type="button"
+                  className="timer-go"
+                  disabled={!valid}
+                  onClick={startCustom}
+                >
                   শুরু
                 </button>
               </div>
+              {typed !== '' &&
+                (valid ? (
+                  <div className="timer-hint">= {durText(parsed)}</div>
+                ) : (
+                  <div className="timer-hint timer-err">
+                    ১ থেকে {toBn(MAX_MINUTES)} মিনিটের মধ্যে লিখুন
+                  </div>
+                ))}
             </>
           )}
 

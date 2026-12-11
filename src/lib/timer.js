@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from 'react';
 
 const KEY = 'my-village-timer-v1';
-export const MAX_MINUTES = 180;
+export const MAX_MINUTES = 1440;
 
 const IDLE = { status: 'idle', endAt: 0, remainingMs: 0, totalMs: 0 };
 
