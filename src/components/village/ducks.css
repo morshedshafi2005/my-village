@@ -35,3 +35,12 @@
   .duck-b { animation: duck-drift-b 34s ease-in-out infinite alternate; }
   .duck-c { animation: duck-bob 3.5s ease-in-out infinite alternate; }
 }
+/* হাঁস শুধু দিনে: ধীরে ফোটে ও মিলায় */
+.ducks {
+  opacity: 0;
+  transition: opacity 5s ease;
+}
+
+.ducks[data-on='true'] {
+  opacity: 1;
+}

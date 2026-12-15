@@ -1,4 +1,12 @@
+'use client';
+
 import './ducks.css';
+import { useNight } from '@/lib/useNight';
+import { useWeather } from '@/lib/useWeather';
+import { useSettings } from '@/lib/settings';
+
+// হাঁস কখন পুকুরে (ঢাকার ঘণ্টা: ৭.০ = সকাল ৭টা, ১৭.০ = বিকেল ৫টা)
+const DUCKS_OUT = [7.0, 17.0];
 
 function Duck({ className = '' }) {
   return (
@@ -34,8 +42,16 @@ function Duck({ className = '' }) {
 }
 
 export default function Ducks() {
+  const night = useNight();
+  const { data } = useWeather();
+  const { weather } = useSettings();
+
+  const stormy = Boolean(weather && data && data.condition === 'storm');
+  const h = night ? night.hour : -1;
+  const on = h >= DUCKS_OUT[0] && h < DUCKS_OUT[1] && !stormy;
+
   return (
-    <div className="ducks" aria-hidden="true">
+    <div className="ducks" data-on={on} aria-hidden="true">
       <Duck className="duck-a" />
       <Duck className="duck-b" />
       <Duck className="duck-c" />
