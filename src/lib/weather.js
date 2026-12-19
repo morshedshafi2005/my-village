@@ -54,10 +54,13 @@ const valuesOf = (obj, prefix) =>
     .filter((k) => k === prefix || k.startsWith(`${prefix}_`))
     .map((k) => obj[k]);
 
-export async function fetchWeather() {
+export async function fetchWeather(city = LOCATION) {
+  const latitude = Number.isFinite(Number(city?.lat)) ? Number(city.lat) : LOCATION.lat;
+  const longitude = Number.isFinite(Number(city?.lng)) ? Number(city.lng) : LOCATION.lng;
+
   const base = {
-    latitude: String(LOCATION.lat),
-    longitude: String(LOCATION.lng),
+    latitude: String(latitude),
+    longitude: String(longitude),
     timezone: 'Asia/Dhaka',
     forecast_days: '3',
   };

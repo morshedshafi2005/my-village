@@ -3,7 +3,7 @@
 import './weather.css';
 import { useWeather } from '@/lib/useWeather';
 import { CONDITION_BN } from '@/lib/weather';
-import { LOCATION } from '@/lib/sun';
+import { CITIES, DEFAULT_CITY } from '@/lib/cities';
 import { useSettings } from '@/lib/settings';
 import { useNight } from '@/lib/useNight';
 const bnNumber = new Intl.NumberFormat('bn-BD');
@@ -21,7 +21,8 @@ export default function WeatherPanel() {
   const { data, status } = useWeather();
   const settings = useSettings();
   const night = useNight();
-  if (!settings.weather) return null;
+  const city = CITIES.find((item) => item.id === settings.city) ||
+    CITIES.find((item) => item.id === DEFAULT_CITY);
   if (!settings.weather) return null;
   return (
     <>
@@ -35,7 +36,7 @@ export default function WeatherPanel() {
 
             {data && !settings.focus && (
         <section className="weather-panel" aria-label="আবহাওয়া">
-          <span className="weather-label">{LOCATION.name} · আবহাওয়া</span>
+          <span className="weather-label">{city?.name || 'বাংলাদেশ'} · আবহাওয়া</span>
           <strong className="weather-temp">{n(data.temp)}°</strong>
           <span className="weather-cond">{CONDITION_BN[data.condition]}</span>
           <span className="weather-meta">

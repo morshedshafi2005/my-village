@@ -56,6 +56,7 @@ export default function VillageScene() {
       className="village-scene"
       aria-label="Illustrated rural Bangladesh landscape"
     >
+    <div className="village-world">
       {/* Sky */}
       <div className="sky-layer">
         <NightSky />
@@ -150,17 +151,19 @@ export default function VillageScene() {
       </div>
       <SeasonProps />
       {/* Atmosphere */}
-            <NightShade />
-            <HouseLights />
-      <StallGlow />
-       <WeatherRain />
-      <div className="scene-vignette" />
+           <NightShade />
+<HouseLights />
+<StallGlow />
+<WeatherRain />
 
-      {/* UI */}
-      <ClockPanel />
-      <WeatherPanel />
-        <PrayerPanel />
-        <TimerWidget />
+<div className="scene-vignette" />
+</div>
+
+/* UI */
+<ClockPanel />
+<WeatherPanel />
+<PrayerPanel />
+<TimerWidget />
             <SettingsPanel />
                <SoundControl />
             <StickyNotes />

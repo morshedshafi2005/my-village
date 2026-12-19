@@ -748,3 +748,32 @@ body {
     }
   }
 }
+
+/* =================================
+   MOBILE LANDSCAPE FIT MODE
+   Desktop remains unchanged
+================================= */
+
+.village-world {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+@media (max-width: 640px) and (orientation: portrait) {
+  .village-world {
+    width: min(100vw, 177.78svh);
+    height: min(100svh, 56.25vw);
+
+    left: 50%;
+    top: 50%;
+    right: auto;
+    bottom: auto;
+
+    transform: translate(-50%, -50%);
+  }
+
+  .village-scene {
+    min-height: 0;
+  }
+}
