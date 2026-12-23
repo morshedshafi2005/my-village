@@ -160,16 +160,20 @@ function Scope({ trip, hung, showGachi }) {
   );
 }
 
-export default function Khejur() {
+export default function Khejur({ sap = true }) {
   const night = useNight();
   const { daily } = useSettings();
 
   if (!night) return null;
 
   const sec = night.hour * 3600;
-  const trip = TRIPS.find((t) => sec >= t.start && sec < t.start + TRIP_SECONDS);
+  // রস সংগ্রহের ঘটনা শুধু শীতে (sap = true)
+  const trip = sap
+    ? TRIPS.find((t) => sec >= t.start && sec < t.start + TRIP_SECONDS)
+    : undefined;
   // হাঁড়ি গাছে ঝোলে: বিকেল ৪:০৩:৪২ থেকে পরদিন ভোর ৬:০৩:৪২
-  const hung = sec >= 16 * 3600 + HANDOFF_SEC || sec < 6 * 3600 + HANDOFF_SEC;
+  const hung =
+    sap && (sec >= 16 * 3600 + HANDOFF_SEC || sec < 6 * 3600 + HANDOFF_SEC);
 
   return (
     <div className="khejur" aria-hidden="true">
@@ -177,7 +181,7 @@ export default function Khejur() {
         key={trip ? trip.id : 'idle'}
         trip={trip}
         hung={hung}
-        showGachi={daily}
+        showGachi={daily && sap}
       />
     </div>
   );

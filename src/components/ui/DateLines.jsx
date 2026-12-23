@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import './datelines.css';
 import { dhakaYMD } from '@/lib/sun';
 import { banglaDate, BN_MONTHS, bn } from '@/lib/bangla';
+import { getNow } from '@/lib/night';
 
 const TZ = 'Asia/Dhaka';
 
@@ -42,9 +43,9 @@ function englishText(date) {
 export default function DateLines() {
   const [now, setNow] = useState(null);
 
-  useEffect(() => {
-    setNow(new Date());
-    const id = setInterval(() => setNow(new Date()), 60000);
+    useEffect(() => {
+    setNow(getNow());
+    const id = setInterval(() => setNow(getNow()), 60000);
     return () => clearInterval(id);
   }, []);
 

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { getSunTimes, dhakaYMD } from '@/lib/sun';
 import { useSettings } from '@/lib/settings';
 import { CITIES, DEFAULT_CITY } from '@/lib/cities';
+import { getNow } from '@/lib/night';
 const toBn = (n) => String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
 
 function formatTime(ms) {
@@ -33,7 +34,7 @@ export default function SunInfo() {
     if (!city) return;
 
     const update = () => {
-      const { y, m, d } = dhakaYMD(new Date());
+            const { y, m, d } = dhakaYMD(getNow());
       const { sunrise, sunset } = getSunTimes(y, m, d, city.lat, city.lng);
 
       setInfo({

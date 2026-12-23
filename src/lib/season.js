@@ -15,7 +15,7 @@ export const SEASON_NAMES = {
 };
 
 // যেসব ঋতুর আলাদা চেহারা বানানো হয়েছে। নতুন ঋতু বানালে এখানে নাম যোগ করো।
-export const BUILT = ['hemonto', 'shit'];
+export const BUILT = ['hemonto', 'shit', 'boshonto'];
 
 // বানানো না হলে কোন ঋতুর চেহারা দেখাবে
 const FALLBACK = {

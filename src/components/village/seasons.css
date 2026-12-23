@@ -16,3 +16,135 @@
   z-index: 5;
   pointer-events: none;
 }
+
+/* ================= বসন্ত ================= */
+
+/* আকাশ: পরিষ্কার নীল */
+.village-scene[data-season='boshonto'] .sky-layer {
+  background: linear-gradient(180deg, #76b0d2 0%, #bcd9e2 58%, #efe6c8 100%);
+}
+
+/* কুয়াশা অনেক কম */
+.village-scene[data-season='boshonto'] .mist {
+  opacity: 0.3;
+}
+
+/* মাঠ: তাজা সবুজ */
+.village-scene[data-season='boshonto'] .field-layer {
+  background: linear-gradient(180deg, #8fb85f, #5f9a48 58%, #3f7a3c);
+}
+
+.village-scene[data-season='boshonto'] .field-back {
+  background: #9bc06a;
+}
+
+.village-scene[data-season='boshonto'] .field-front {
+  background: linear-gradient(180deg, #7eb050, #4f8a42);
+}
+
+.village-scene[data-season='boshonto'] .distant-tree-line {
+  background: #5f9460;
+}
+
+/* ক্ষেতের জমি: বসন্তে বোরো ধান, পানিভরা জমিতে সবুজ সারি */
+.village-scene[data-season='boshonto'] .paddy-gold {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 3px, #d8ef8a22 3px 4px),
+    linear-gradient(180deg, #6fae48, #4f9138);
+}
+
+.village-scene[data-season='boshonto'] .paddy-ripe {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 3px, #ffffff14 3px 4px),
+    linear-gradient(180deg, #84bd55, #66a544);
+}
+
+/* সদ্য রোয়া চারা: ফাঁকে ফাঁকে পানি দেখা যায় */
+.village-scene[data-season='boshonto'] .paddy-stubble {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 5px, #4f8a3aaa 5px 7px),
+    linear-gradient(180deg, #a9c4b4, #8aab93);
+}
+
+/* ফুলে ভরা লাল গাছ (শিমুলের মতো): বাঁ ও ডান দিকের বড় গাছ */
+.village-scene[data-season='boshonto'] .tree-crown,
+.village-scene[data-season='boshonto'] .tree-crown {
+  background-color: #d8452f;
+  background-image: radial-gradient(#ffb7a0 1.4px, transparent 2.2px);
+  background-size: 9px 9px;
+}
+
+.village-scene[data-season='boshonto'] .tree-one .crown-two,
+.village-scene[data-season='boshonto'] .tree-three .crown-two {
+  background-color: #e8603a;
+}
+
+.village-scene[data-season='boshonto'] .tree-one .crown-three,
+.village-scene[data-season='boshonto'] .tree-three .crown-three {
+  background-color: #c23a2c;
+}
+
+/* মাঝের গাছ: তাজা কচি সবুজ */
+.village-scene[data-season='boshonto'] .tree-two .tree-crown {
+  filter: saturate(1.25) brightness(1.1);
+}
+
+/* পাম, বাঁশ: একটু বেশি সবুজ ও উজ্জ্বল */
+.village-scene[data-season='boshonto'] .veg-mid,
+.village-scene[data-season='boshonto'] .veg-near {
+  filter: saturate(1.25) brightness(1.04);
+}/* আমগাছ: মুকুল ও কচি পাতা শুধু বসন্তে */
+.mango-new-leaves,
+.mango-mukul {
+  display: none;
+}
+
+.village-scene[data-season='boshonto'] .mango-new-leaves,
+.village-scene[data-season='boshonto'] .mango-mukul {
+  display: inline;
+}
+/* ================= শিমুল ================= */
+.shimul-flowers,
+.shimul-leaf-fall,
+.shimul-flower-fall {
+  display: none;
+}
+
+/* শীত: পাতা পাতলা ও ঝরছে */
+.village-scene[data-shimul='shedding'] .shimul-leaves > g:nth-child(3n),
+.village-scene[data-shimul='budding'] .shimul-leaves > g:not(:nth-child(5n)),
+.village-scene[data-shimul='bloom'] .shimul-leaves {
+  display: none;
+}
+
+.village-scene[data-shimul='shedding'] .shimul-leaf-fall,
+.village-scene[data-shimul='budding'] .shimul-leaf-fall,
+.village-scene[data-shimul='budding'] .shimul-flowers,
+.village-scene[data-shimul='bloom'] .shimul-flowers,
+.village-scene[data-shimul='budding'] .shimul-flower-fall,
+.village-scene[data-shimul='bloom'] .shimul-flower-fall {
+  display: inline;
+}
+
+/* ফেব্রুয়ারির শুরুতে অল্প ফুল */
+.village-scene[data-shimul='budding'] .shimul-flowers > g:not(:nth-child(3n)) {
+  display: none;
+}
+
+.shimul-falling {
+  animation: shimul-drop 9s linear infinite;
+}
+
+@keyframes shimul-drop {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  75% { transform: translate(8px, var(--fall)) rotate(300deg); opacity: 1; }
+  90%, 100% { transform: translate(8px, var(--fall)) rotate(300deg); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .village-scene .shimul-leaf-fall,
+  .village-scene .shimul-flower-fall {
+    display: none;
+  }
+}

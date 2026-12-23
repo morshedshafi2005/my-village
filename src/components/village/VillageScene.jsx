@@ -24,6 +24,8 @@ import {
   CoconutPalm,
   BetelNutPalm,
   BambooGrove,
+    MangoTree,
+      ShimulTree,
 } from '@/components/village/Vegetation';
 
 
@@ -93,9 +95,9 @@ export default function VillageScene() {
 
       {/* Trees and Village Houses */}
       <div className="house-layer">
-        <Tree className="tree-one" />
-        <Tree className="tree-two" />
-        <Tree className="tree-three" />
+        <ShimulTree  className="tree-one" />
+        <ShimulTree className="tree-two" />
+        <ShimulTree  className="tree-three" />
 
         <House className="house-one" />
         <House className="house-two" />
@@ -114,8 +116,9 @@ export default function VillageScene() {
       {/* Vegetation: MID layer (between field and road) */}
       <div className="veg-layer veg-mid">
         <CoconutPalm style={{ left: '3%', height: '32svh' }} />
+                <MangoTree style={{ left: '35%', height: '27svh' }} />
         <BambooGrove style={{ left: '30%', height: '20svh', animationDelay: '-2s' }} />
-        <BetelNutPalm style={{ left: '44%', height: '28svh', animationDelay: '-4s' }} />
+        <BetelNutPalm style={{ left: '52%', height: '28svh', animationDelay: '-4s' }} />
         <CoconutPalm
           className="veg-hide-sm"
           style={{ left: '58%', height: '26svh', animationDelay: '-1s' }}
