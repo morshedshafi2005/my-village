@@ -93,15 +93,6 @@
 .village-scene[data-season='boshonto'] .veg-mid,
 .village-scene[data-season='boshonto'] .veg-near {
   filter: saturate(1.25) brightness(1.04);
-}/* আমগাছ: মুকুল ও কচি পাতা শুধু বসন্তে */
-.mango-new-leaves,
-.mango-mukul {
-  display: none;
-}
-
-.village-scene[data-season='boshonto'] .mango-new-leaves,
-.village-scene[data-season='boshonto'] .mango-mukul {
-  display: inline;
 }
 /* ================= শিমুল ================= */
 .shimul-flowers,

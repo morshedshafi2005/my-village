@@ -16,6 +16,7 @@ import PrayerPanel from '@/components/village/PrayerPanel';
 import TimerWidget from '@/components/ui/TimerWidget';
 import SeasonProps from '@/components/village/SeasonProps';
 import SoundControl from '@/components/ui/SoundControl';
+import PhaseDebug from '@/components/village/PhaseDebug';
 import WeatherSky, {
   WeatherRain,
   PondRipples,
@@ -153,6 +154,7 @@ export default function VillageScene() {
         <BambooGrove style={{ right: '-2%', height: '36svh', animationDelay: '-5s' }} />
       </div>
       <SeasonProps />
+            <PhaseDebug />
       {/* Atmosphere */}
            <NightShade />
 <HouseLights />

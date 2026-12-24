@@ -1,3 +1,7 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { getPhase } from "@/lib/phenology";
 import "./vegetation.css";
 
 export function CoconutPalm({ className = "", style }) {
@@ -128,6 +132,16 @@ export function BambooGrove({ className = "", style }) {
 }
 
 export function MangoTree({ className = "", style }) {
+    const [phase, setPhase] = useState(null);
+
+  useEffect(() => {
+    const update = () => setPhase(getPhase("mango"));
+    update();
+    const id = setInterval(update, 60000);
+    return () => clearInterval(id);
+  }, []);
+
+  const { blossom = 0 } = phase || {};
   // পাতার থোকা: [x, y, ব্যাসার্ধ, রং]
   const clumps = [
     [55, 105, 34, "#2f5228"], [145, 105, 36, "#2f5228"], [100, 112, 40, "#2c4c26"],
@@ -153,9 +167,10 @@ export function MangoTree({ className = "", style }) {
     [152, 116, 48, 0.9], [88, 122, -18, 0.8],
   ];
   // প্রতিটি মুকুলে অনেক ছোট ফুল: আগায় সরু, গোড়ায় চওড়া
+   const round = (n) => Math.round(n * 100) / 100; // server ও browser-এ একই সংখ্যা
   const florets = Array.from({ length: 34 }, (_, k) => {
     const t = k / 33;
-    return [(1.5 + 7.5 * t) * Math.sin(k * 2.4), -23 + 21 * t];
+    return [round((1.5 + 7.5 * t) * Math.sin(k * 2.4)), round(-23 + 21 * t)];
   });
   return (
     <svg
@@ -197,7 +212,7 @@ export function MangoTree({ className = "", style }) {
            {/* কচি পাতা (শুধু বসন্তে) */}
       <g className="mango-new-leaves" fill="#8d6b3d">
         {newLeaves.map(([x, y], i) => (
-          <g key={i} transform={`translate(${x} ${y})`}>
+          <g key={i} transform={`translate(${x} ${y})`} opacity={shown(blossom, i, newLeaves.length)}>
             <path d="M0 0 Q3 7 -3 15 Q-5 6 0 0 Z" />
             <path d="M0 0 Q4 8 2 18 Q-3 9 0 0 Z" />
             <path d="M0 0 Q7 5 8 14 Q1 9 0 0 Z" />
@@ -208,7 +223,7 @@ export function MangoTree({ className = "", style }) {
       {/* মুকুল (শুধু বসন্তে) */}
       <g className="mango-mukul">
         {mukul.map(([x, y, angle, size], i) => (
-          <g key={i} transform={`translate(${x} ${y}) rotate(${angle}) scale(${size})`}>
+          <g key={i} transform={`translate(${x} ${y}) rotate(${angle}) scale(${size})`} opacity={shown(blossom, i, mukul.length)}>
             <path
               d="M0 2 L0 -20 M0 -2 L-7 -4 M0 -3 L7 -6 M0 -7 L-6 -9 M0 -8 L5 -10 M0 -12 L-4 -13 M0 -12 L3 -14"
               fill="none"
@@ -230,14 +245,30 @@ export function MangoTree({ className = "", style }) {
     </svg>
   );
 }
+// মান যত বাড়ে, তত বেশি পাতা বা ফুল দেখা যায় (rank = দেখা দেওয়ার ক্রম)
+const shown = (value, index, total) => {
+  const rank = ((index * 7) % total) / total;
+  return Math.min(1, Math.max(0, (value - rank) * total));
+};
+
 export function ShimulTree({ className = "" }) {
-  // পাতার থোকা ও ফুল বসবে ডাল বরাবর: [x, y]
+  const [phase, setPhase] = useState(null);
+
+  useEffect(() => {
+    const update = () => setPhase(getPhase("shimul"));
+    update();
+    const id = setInterval(update, 60000);
+    return () => clearInterval(id);
+  }, []);
+
+  const { leaf = 1, flower = 0, leafFall = 0, petalFall = 0 } = phase || {};
+
+  // ডাল বরাবর পাতা ও ফুলের জায়গা: [x, y]
   const spots = [
     [10, 65], [23, 68], [34, 72], [58, 70], [70, 65], [81, 63],
     [14, 41], [27, 45], [37, 51], [56, 49], [65, 41], [77, 38],
     [22, 20], [33, 27], [57, 25], [69, 18], [45, 5], [38, 13], [53, 14],
   ];
-  // যেখান থেকে পাতা ও ফুল ঝরবে: [x, y]
   const drops = [[14, 66], [65, 42], [30, 28], [76, 64], [40, 50]];
 
   return (
@@ -247,7 +278,6 @@ export function ShimulTree({ className = "" }) {
       overflow="visible"
       aria-hidden="true"
     >
-      {/* কাণ্ড ও থাকে থাকে ডাল */}
       <path d="M38 115 Q43 108 43 95 L44 6 L46 6 L48 95 Q48 108 54 115 Z" fill="#776a58" />
       <g fill="none" stroke="#776a58" strokeLinecap="round">
         <path d="M45 78 Q30 72 10 65 M45 77 Q62 72 81 63" strokeWidth="2.6" />
@@ -256,65 +286,61 @@ export function ShimulTree({ className = "" }) {
         <path d="M45 20 L38 13 M45 21 L53 14" strokeWidth="1.2" />
       </g>
 
-      {/* পাতা */}
-      <g className="shimul-leaves">
-        {spots.map(([x, y], i) => (
-          <g key={i} fill={i % 2 ? "#55804a" : "#456c40"}>
-            <ellipse cx={x} cy={y} rx="9" ry="6" />
-            <ellipse cx={x + 5} cy={y - 4} rx="6" ry="4.5" />
-          </g>
-        ))}
-      </g>
+      {/* পাতা: ৩৮টি ছোট থোকা */}
+      {spots.map(([x, y], i) => (
+        <g key={`leaf-${i}`} fill={i % 2 ? "#55804a" : "#456c40"}>
+          <ellipse cx={x} cy={y} rx="9" ry="6" opacity={shown(leaf, i * 2, 38)} />
+          <ellipse cx={x + 5} cy={y - 4} rx="6" ry="4.5" opacity={shown(leaf, i * 2 + 1, 38)} />
+        </g>
+      ))}
 
-      {/* গাছের লাল ফুল */}
-      <g className="shimul-flowers">
-        {spots.map(([x, y], i) => (
-          <g key={i} transform={`translate(${x} ${y - 1})`}>
-            {[0, 72, 144, 216, 288].map((a) => (
-              <ellipse
-                key={a}
-                cx="0"
-                cy="-2.6"
-                rx="1.7"
-                ry="2.8"
-                fill={i % 3 ? "#d63a2a" : "#ee5a32"}
-                transform={`rotate(${a + i * 23})`}
-              />
-            ))}
-            <circle r="1.1" fill="#7a1f16" />
-          </g>
-        ))}
-      </g>
+      {/* ফুল */}
+      {spots.map(([x, y], i) => (
+        <g
+          key={`flower-${i}`}
+          transform={`translate(${x} ${y - 1})`}
+          opacity={shown(flower, i, spots.length)}
+        >
+          {[0, 72, 144, 216, 288].map((a) => (
+            <ellipse
+              key={a}
+              cx="0"
+              cy="-2.6"
+              rx="1.7"
+              ry="2.8"
+              fill={i % 3 ? "#d63a2a" : "#ee5a32"}
+              transform={`rotate(${a + i * 23})`}
+            />
+          ))}
+          <circle r="1.1" fill="#7a1f16" />
+        </g>
+      ))}
 
-      {/* ঝরা পাতা (শীতে) */}
-      <g className="shimul-leaf-fall">
-        {drops.map(([x, y], i) => (
-          <g key={i} transform={`translate(${x} ${y})`}>
-            <g
-              className="shimul-falling"
-              style={{ "--fall": `${114 - y}px`, animationDelay: `-${i * 1.9}s` }}
-            >
-              <ellipse rx="2.8" ry="1.4" fill={i % 2 ? "#b98a45" : "#9c7a3c"} />
-            </g>
+      {/* ঝরা পাতা */}
+      {drops.slice(0, Math.ceil(leafFall * 5)).map(([x, y], i) => (
+        <g key={`lf-${i}`} transform={`translate(${x} ${y})`}>
+          <g
+            className="shimul-falling"
+            style={{ "--fall": `${114 - y}px`, animationDelay: `-${i * 1.9}s` }}
+          >
+            <ellipse rx="2.8" ry="1.4" fill={i % 2 ? "#b98a45" : "#9c7a3c"} />
           </g>
-        ))}
-      </g>
+        </g>
+      ))}
 
-      {/* ঝরা ফুল (ফেব্রুয়ারি ও বসন্তে) */}
-      <g className="shimul-flower-fall">
-        {drops.map(([x, y], i) => (
-          <g key={i} transform={`translate(${x + 4} ${y})`}>
-            <g
-              className="shimul-falling"
-              style={{ "--fall": `${114 - y}px`, animationDelay: `-${i * 2.6 + 1}s` }}
-            >
-              <ellipse cx="-1.4" rx="1.4" ry="2.4" fill="#d63a2a" transform="rotate(-30)" />
-              <ellipse cx="1.4" rx="1.4" ry="2.4" fill="#e04a2e" transform="rotate(30)" />
-              <circle cy="1.6" r="1" fill="#5c3a20" />
-            </g>
+      {/* ঝরা ফুল */}
+      {drops.slice(0, Math.ceil(petalFall * 5)).map(([x, y], i) => (
+        <g key={`ff-${i}`} transform={`translate(${x + 4} ${y})`}>
+          <g
+            className="shimul-falling"
+            style={{ "--fall": `${114 - y}px`, animationDelay: `-${i * 2.6 + 1}s` }}
+          >
+            <ellipse cx="-1.4" rx="1.4" ry="2.4" fill="#d63a2a" transform="rotate(-30)" />
+            <ellipse cx="1.4" rx="1.4" ry="2.4" fill="#e04a2e" transform="rotate(30)" />
+            <circle cy="1.6" r="1" fill="#5c3a20" />
           </g>
-        ))}
-      </g>
+        </g>
+      ))}
     </svg>
   );
 }
