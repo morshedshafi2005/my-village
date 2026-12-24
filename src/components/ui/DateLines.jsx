@@ -18,16 +18,23 @@ function banglaText(date) {
   return `${bn(b.day)} ${BN_MONTHS[b.month]} ${bn(b.year)}`;
 }
 
+// কিছু ফোনের browser হিজরি মাসের নাম দিতে পারে না, তাই নাম নিজেরা রাখছি
+const HIJRI_MONTHS = [
+  'Muharram', 'Safar', 'Rabiʻ I', 'Rabiʻ II', 'Jumada I', 'Jumada II',
+  'Rajab', 'Shaʻban', 'Ramadan', 'Shawwal', 'Dhuʻl-Qiʻdah', 'Dhuʻl-Hijjah',
+];
+
 function hijriText(date) {
   const shifted = new Date(date.getTime() + HIJRI_OFFSET_DAYS * 86400000);
   const parts = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {
     timeZone: TZ,
     day: 'numeric',
-    month: 'long',
+    month: 'numeric',
     year: 'numeric',
   }).formatToParts(shifted);
   const get = (t) => parts.find((p) => p.type === t)?.value;
-  return `${get('day')} ${get('month')} ${get('year')} AH`;
+  const month = HIJRI_MONTHS[Number(get('month')) - 1];
+  return `${get('day')} ${month} ${get('year')} AH`;
 }
 
 function englishText(date) {

@@ -85,13 +85,13 @@ export default function VillageScene() {
 
       {/* Vegetation: FAR layer (horizon) */}
       <div className="veg-layer veg-far">
-        <CoconutPalm style={{ left: '7%', height: '13svh' }} />
-        <BetelNutPalm style={{ left: '19%', height: '12svh', animationDelay: '-2s' }} />
-        <CoconutPalm style={{ left: '38%', height: '14svh', animationDelay: '-4s' }} />
-        <BambooGrove style={{ left: '44%', height: '10svh' }} />
-        <BetelNutPalm style={{ left: '59%', height: '12svh', animationDelay: '-5s' }} />
-        <CoconutPalm style={{ left: '76%', height: '12svh', animationDelay: '-1s' }} />
-        <BambooGrove className="veg-hide-sm" style={{ left: '90%', height: '10svh' }} />
+        <CoconutPalm style={{ left: '7%', height: 'calc(13 * var(--vu))' }} />
+        <BetelNutPalm style={{ left: '19%', height: 'calc(12 * var(--vu))', animationDelay: '-2s' }} />
+        <CoconutPalm style={{ left: '38%', height: 'calc(14 * var(--vu))', animationDelay: '-4s' }} />
+        <BambooGrove style={{ left: '44%', height: 'calc(10 * var(--vu))' }} />
+        <BetelNutPalm style={{ left: '59%', height: 'calc(12 * var(--vu))', animationDelay: '-5s' }} />
+        <CoconutPalm style={{ left: '76%', height: 'calc(12 * var(--vu))', animationDelay: '-1s' }} />
+        <BambooGrove className="veg-hide-sm" style={{ left: '90%', height: 'calc(10 * var(--vu))' }} />
       </div>
 
       {/* Trees and Village Houses */}
@@ -116,17 +116,17 @@ export default function VillageScene() {
       <Mist />
       {/* Vegetation: MID layer (between field and road) */}
       <div className="veg-layer veg-mid">
-        <CoconutPalm style={{ left: '3%', height: '32svh' }} />
-                <MangoTree style={{ left: '35%', height: '27svh' }} />
-        <BambooGrove style={{ left: '30%', height: '20svh', animationDelay: '-2s' }} />
-        <BetelNutPalm style={{ left: '52%', height: '28svh', animationDelay: '-4s' }} />
+        <CoconutPalm style={{ left: '3%', height: 'calc(32 * var(--vu))' }} />
+                <MangoTree style={{ left: '35%', height: 'calc(27 * var(--vu))' }} />
+        <BambooGrove style={{ left: '30%', height: 'calc(20 * var(--vu))', animationDelay: '-2s' }} />
+        <BetelNutPalm style={{ left: '52%', height: 'calc(28 * var(--vu))', animationDelay: '-4s' }} />
         <CoconutPalm
           className="veg-hide-sm"
-          style={{ left: '58%', height: '26svh', animationDelay: '-1s' }}
+          style={{ left: '58%', height: 'calc(26 * var(--vu))', animationDelay: '-1s' }}
         />
         <BambooGrove
           className="veg-hide-sm"
-          style={{ left: '68%', height: '17svh', animationDelay: '-6s' }}
+          style={{ left: '68%', height: 'calc(17 * var(--vu))', animationDelay: '-6s' }}
         />
       </div>
 
@@ -146,12 +146,12 @@ export default function VillageScene() {
       <Dew />
       {/* Vegetation: NEAR layer (frame edges) */}
       <div className="veg-layer veg-near">
-                <CoconutPalm style={{ left: '-8%', height: '68svh' }} />
+                <CoconutPalm style={{ left: '-8%', height: 'calc(68 * var(--vu))' }} />
         <BetelNutPalm
           className="veg-hide-sm"
-          style={{ left: '22%', height: '44svh', animationDelay: '-3s' }}
+          style={{ left: '22%', height: 'calc(44 * var(--vu))', animationDelay: '-3s' }}
         />
-        <BambooGrove style={{ right: '-2%', height: '36svh', animationDelay: '-5s' }} />
+        <BambooGrove style={{ right: '-2%', height: 'calc(36 * var(--vu))', animationDelay: '-5s' }} />
       </div>
       <SeasonProps />
             <PhaseDebug />
@@ -164,7 +164,7 @@ export default function VillageScene() {
 <div className="scene-vignette" />
 </div>
 
-/* UI */
+{/* UI */}
 <ClockPanel />
 <WeatherPanel />
 <PrayerPanel />

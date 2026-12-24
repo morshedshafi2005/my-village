@@ -777,3 +777,24 @@ body {
     min-height: 0;
   }
 }
+
+/* গাছের মাপের একক: সাধারণ পর্দায় আগের মতোই */
+.village-world {
+  --vu: 1svh;
+}
+
+/* ফোন portrait: ৯০০px চওড়া দৃশ্য এঁকে পর্দার মাপে ছোট করা */
+@media (max-width: 640px) and (orientation: portrait) {
+  .village-world {
+    --vu: 5.0625px;
+    width: 900px;
+    height: 506.25px;
+    transform: translate(-50%, -50%) scale(tan(atan2(100vw, 900px)));
+  }
+
+  .village-world .veg-near .veg,
+  .village-world .veg-mid .veg,
+  .village-world .veg-far .veg {
+    max-height: none;
+  }
+}

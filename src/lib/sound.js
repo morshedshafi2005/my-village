@@ -56,33 +56,26 @@ export const SOUNDS = [
     },
   },
 
-  /* ---- ফাইল জোগাড় হলে নিচের ব্লকগুলোর মন্তব্য তুলে দাও ----
-
-  // রাতের ঝিঁঝি (বৃষ্টি নেই, আঁধার হলে)
+  
+    // ঝিঁঝি: রাত ৮টায় ফোটে, ১০টা থেকে কমে ১১টায় থামে; বৃষ্টিতে চুপ
   {
     id: 'crickets',
-    src: '/assets/audio/night/crickets.mp3',
-    volume: 0.7,
-    when: (c) => ramp(c.dark, 0.5, 0.9) * (c.rainy ? 0 : 1),
+    src: '/assets/audio/night/crickets.m4a',
+    volume: 2, // file-টি মৃদু, তাই একটু বাড়ানো
+    when: (c) =>
+      ramp(c.hour, 20, 20.25) *
+      (1 - ramp(c.hour, 22, 23)) *
+      (c.rainy ? 0 : 1),
   },
 
-  // বৃষ্টি
+  // বৃষ্টি: আবহাওয়ায় বৃষ্টি বা বজ্রবৃষ্টি হলে
   {
     id: 'rain',
-    src: '/assets/audio/rain/rain.mp3',
-    volume: 1,
+    src: '/assets/audio/rain/rain.m4a',
+    volume: 0.8,
     when: (c) => (c.rainy ? 1 : 0),
   },
 
-  // মৃদু বাতাস (মেঘলা বা কুয়াশায় একটু বেশি)
-  {
-    id: 'wind',
-    src: '/assets/audio/wind/wind-soft.mp3',
-    volume: 0.6,
-    when: (c) => (c.weather === 'overcast' || c.weather === 'fog' ? 0.8 : 0.35),
-  },
-
-  */
 ];
 
 /* ================= ভেতরের কল ================= */
