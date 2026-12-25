@@ -1,4 +1,8 @@
+'use client';
+
 import './paddy.css';
+import { useEffect, useState } from 'react';
+import { getPaddy } from '@/lib/phenology';
 
 // [ধরন, left%, top%, width%, height%, স্তর]
 // ধরন: gold (পাকা), ripe (প্রায় পাকা), stubble (কাটা জমি)
@@ -29,19 +33,36 @@ const stacks = [
 ];
 
 export default function PaddyDetails() {
+  const [stages, setStages] = useState(null);
+
+  useEffect(() => {
+    const update = () =>
+      setStages(
+        patches.map(([type], i) =>
+          // কাটা জমিতে চারা ঘন হতে আরও ৩০ দিন লাগে
+          getPaddy((i * 5) % 13, type === 'stubble' ? 30 : 0)
+        )
+      );
+    update();
+    const id = setInterval(update, 60000);
+    return () => clearInterval(id);
+  }, []);
+
   return (
     <>
       {patches.map(([type, l, t, w, h, depth], i) => (
         <div
           key={`p${i}`}
           className={`paddy-patch paddy-${type} depth-${depth}`}
-          style={{
-            left: `${l}%`,
-            top: `${t}%`,
-            width: `${w}%`,
-            height: `${h}%`,
-          }}
-        />
+          style={{ left: `${l}%`, top: `${t}%`, width: `${w}%`, height: `${h}%` }}
+        >
+          <span className="boro boro-water" style={{ opacity: stages?.[i].water ?? 0 }} />
+          <span
+                       className={`boro boro-green on-${type}`}
+            style={{ opacity: stages?.[i].green ?? 0 }}
+          />
+          <span className="boro boro-gold" style={{ opacity: stages?.[i].gold ?? 0 }} />
+        </div>
       ))}
       {stacks.map(([l, t, s], i) => (
         <div

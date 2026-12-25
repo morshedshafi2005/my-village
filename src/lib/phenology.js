@@ -105,3 +105,27 @@ export function getPhase(name, now = getNow()) {
   for (const [key, fn] of Object.entries(TIMELINES[name])) out[key] = fn(x);
   return out;
 }
+// বোরো ধান: পানি → সবুজ চারা → পাকা → কাটা
+const PADDY = {
+  water: curve([[1, 15, 0], [1, 20, 1], [4, 26, 1], [4, 30, 0]]),
+  green: curve([[1, 19, 0], [1, 31, 1], [4, 26, 1], [4, 30, 0]]),
+  gold: curve([[4, 1, 0], [4, 25, 1], [5, 5, 1], [5, 25, 0]]),
+};
+
+// delay = এই জমিতে কাজ কত দিন পরে হয়
+export function getPaddy(delay = 0, greenDelay = 0, now = getNow()) {
+  const { m, d } = dhakaYMD(now);
+  const x = doy(m, d) - delay;
+  return {
+    water: PADDY.water(x),
+    green: PADDY.green(x - greenDelay),
+    gold: PADDY.gold(x),
+  };
+}
+// বসন্তের রং কতটা এসেছে: ০ = নেই, ১ = পুরো
+const SPRING = curve([[2, 1, 0], [2, 14, 1], [4, 1, 1], [4, 14, 0]]);
+
+export function getSpring(now = getNow()) {
+  const { m, d } = dhakaYMD(now);
+  return SPRING(doy(m, d));
+}

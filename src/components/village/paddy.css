@@ -87,3 +87,33 @@
     38% 12%
   );
 }
+/* বোরো ধানের স্তর: তারিখ ধরে ধীরে ফুটে ওঠে */
+.boro {
+  position: absolute;
+  inset: 0;
+}
+
+.boro-water {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 5px, #4f8a3aaa 5px 7px),
+    linear-gradient(180deg, #a9c4b4, #8aab93);
+}
+
+.boro-green {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 3px, #d8ef8a22 3px 4px),
+    linear-gradient(180deg, #6fae48, #4f9138);
+}
+
+.on-ripe,
+.on-stubble {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 3px, #ffffff14 3px 4px),
+    linear-gradient(180deg, #84bd55, #66a544);
+}
+
+.boro-gold {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 3px, #fff3b033 3px 4px),
+    linear-gradient(180deg, #d9bd52, #b8973a);
+}
