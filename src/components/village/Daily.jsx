@@ -8,7 +8,7 @@ import { useWeather } from '@/lib/useWeather';
 import { useSettings } from '@/lib/settings';
 
 /* ---------- সময়সূচি (ঢাকার ঘণ্টা: ৭.৫ = সকাল ৭:৩০, ১৬.৭৫ = বিকেল ৪:৪৫) ---------- */
-const STALL_OPEN = [6.5, 20.0]; // চায়ের দোকান রাত ৮টার পর বন্ধ
+export const STALL_OPEN = [6.5, 20.0]; // চায়ের দোকান রাত ৮টার পর বন্ধ
 const COWS_OUT = [7.0, 17.0]; // গরু মাঠে
 
 // এক পাশ থেকে অন্য পাশে যেতে সাইকেলের সময় (সেকেন্ড)

@@ -1,0 +1,96 @@
+/* click করার অদৃশ্য জায়গা, দোকান ও গাছের ঠিক ওপরে */
+.info-hit {
+  position: absolute;
+  z-index: 9;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  transform: translateY(-100%);
+  cursor: pointer;
+}
+
+.info-hit:hover,
+.info-hit:focus-visible {
+  outline: 1px dashed #fff8dfaa;
+}
+
+.info-hit-stall {
+  left: 16%;
+  top: 71.6%;
+  width: 132px;
+  height: 101px;
+}
+
+.info-hit-khejur {
+  left: 26.5%;
+  top: 71.2%;
+  width: 80px;
+  height: 170px;
+}
+
+@media (max-width: 640px) {
+  .info-hit-stall {
+    width: 102px;
+    height: 78px;
+  }
+
+  .info-hit-khejur {
+    width: 68px;
+    height: 145px;
+  }
+}
+
+.info-card {
+  position: fixed;
+  z-index: 60;
+  left: 50%;
+  bottom: 92px;
+  width: min(280px, calc(100vw - 32px));
+  box-sizing: border-box;
+  translate: -50% 0;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #fffbe9;
+  color: #2c3a2b;
+  box-shadow: 0 10px 30px #0006;
+  font-size: 13px;
+}
+
+.info-card strong {
+  font-size: 16px;
+}
+
+.info-card p {
+  margin: 6px 0 10px;
+}
+
+.info-card dl {
+  margin: 0;
+}
+
+.info-card dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+  border-top: 1px solid #2c3a2b22;
+}
+
+.info-card dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.info-close {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 20px;
+  cursor: pointer;
+}

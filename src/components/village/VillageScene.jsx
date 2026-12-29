@@ -17,6 +17,7 @@ import TimerWidget from '@/components/ui/TimerWidget';
 import SeasonProps from '@/components/village/SeasonProps';
 import SoundControl from '@/components/ui/SoundControl';
 import PhaseDebug from '@/components/village/PhaseDebug';
+import InfoCards from '@/components/village/InfoCards';
 import WeatherSky, {
   WeatherRain,
   PondRipples,
@@ -159,6 +160,7 @@ export default function VillageScene() {
            <NightShade />
 <HouseLights />
 <StallGlow />
+<InfoCards />
 <WeatherRain />
 
 <div className="scene-vignette" />
