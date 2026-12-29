@@ -2,7 +2,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { getNow, getNightState } from '@/lib/night';
+import { getSceneNow, getNightState } from '@/lib/night';
 import { useWeather } from '@/lib/useWeather';
 import { useSettings } from '@/lib/settings';
 import { CITIES, DEFAULT_CITY } from '@/lib/cities';
@@ -29,14 +29,18 @@ export function useNight() {
   useEffect(() => {
     if (!city) return;
 
-    const update = () => {
-      setState(getNightState(getNow(), city));
+       const update = () => {
+      setState(getNightState(getSceneNow(), city));
     };
 
     update();
 
     const id = setInterval(update, 30000);
-    return () => clearInterval(id);
+    window.addEventListener('village-preview', update);
+    return () => {
+      clearInterval(id);
+      window.removeEventListener('village-preview', update);
+    };
   }, [city?.id, city?.lat, city?.lng]);
 
   if (!state) return null;

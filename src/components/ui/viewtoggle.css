@@ -1,0 +1,46 @@
+.view-toggle {
+  position: absolute;
+  z-index: 20;
+  top: 68px;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: #fffde0;
+  font-size: 11px;
+  white-space: nowrap;
+  text-shadow: 0 1px 8px #000a;
+}
+
+.view-buttons {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: #20352c66;
+}
+
+.view-buttons button {
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.view-buttons button[aria-pressed='true'] {
+  background: #fffbe9;
+  color: #2c3a2b;
+  text-shadow: none;
+}
+
+@media (max-width: 640px) and (orientation: portrait) {
+  .view-toggle {
+    top: auto;
+    bottom: 96px;
+  }
+}

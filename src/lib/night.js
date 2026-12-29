@@ -88,3 +88,22 @@ const { sunrise, sunset } = getSunTimes(
    return { dark, glow, glowX, phase, moonProgress, hour };
   
 }
+// দিন/রাত দেখে নেওয়া: শুধু দৃশ্যের সময় বদলায়, ঘড়ি ও নামাজের সময় নয়
+let preview = null; // null = এখনকার সময়
+
+export function setPreview(mode) {
+  preview = mode;
+  window.dispatchEvent(new Event('village-preview'));
+}
+
+export function getSceneNow() {
+  const now = getNow();
+  if (!preview) return now;
+  const { y, m, d } = dhakaYMD(now);
+  // রাত = ৯টা
+  if (preview === 'night') return new Date(Date.UTC(y, m - 1, d, 15, 0));
+  // দিন = পাখি ডাকার সকাল: সূর্যোদয়ের ৭৫ মিনিট পরে, তবে ৭:০৫-এর আগে নয়
+  const morning = getSunTimes(y, m, d).sunrise + 75 * MIN;
+  const earliest = Date.UTC(y, m - 1, d, 1, 5);
+  return new Date(Math.max(morning, earliest));
+}

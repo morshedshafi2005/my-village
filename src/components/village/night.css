@@ -5,7 +5,7 @@
   inset: 0;
   pointer-events: none;
   background: linear-gradient(180deg, #07112a 0%, #10213f 55%, #27405f 100%);
-  transition: opacity 30s linear;
+  transition: opacity 2s linear;
 }
 
 .night-glow {
@@ -18,14 +18,14 @@
     rgba(232, 110, 120, 0.38) 40%,
     transparent 72%
   );
-  transition: opacity 30s linear;
+  transition: opacity 2s linear;
 }
 
 .night-stars {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  transition: opacity 30s linear;
+  transition: opacity 2s linear;
 }
 
 .star {
@@ -54,7 +54,7 @@
   transform: translateX(-50%);
   pointer-events: none;
   filter: drop-shadow(0 0 14px #f6f0d666);
-  transition: left 30s linear, top 30s linear, opacity 3s ease;
+  transition: left 2s linear, top 2s linear, opacity 3s ease;
 }
 
 .moon-svg {
@@ -80,7 +80,7 @@
     rgb(62, 80, 132) 50%,
     rgb(58, 76, 128) 100%
   );
-  transition: opacity 30s linear;
+  transition: opacity 2s linear;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -89,7 +89,7 @@
   }
 }
 .sky-layer .bird {
-  transition: opacity 20s linear;
+  transition: opacity 2s linear;
 }
 
 .sky-layer:has(.night-base[data-night='true']) .bird {

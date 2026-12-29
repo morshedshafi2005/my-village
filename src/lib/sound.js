@@ -1,7 +1,7 @@
 'use client';
 
 import { getSunTimes, dhakaYMD } from '@/lib/sun';
-import { getNow, getNightState } from '@/lib/night';
+import { getSceneNow, getNightState } from '@/lib/night';
 import { getSeason } from '@/lib/season';
 
 const MIN = 60000;
@@ -87,7 +87,7 @@ let timer = null;
 const chans = new Map();
 
 function context() {
-  const now = getNow();
+    const now = getSceneNow();
   const { y, m, d } = dhakaYMD(now);
   const { sunrise, sunset } = getSunTimes(y, m, d);
   const night = getNightState(now);
@@ -199,4 +199,10 @@ export function unlockAudio() {
 
 export function audioRunning() {
   return Boolean(ctx && ctx.state === 'running');
+}
+// দিন/রাত button চাপলে শব্দও সাথে সাথে বদলাবে
+if (typeof window !== 'undefined') {
+  window.addEventListener('village-preview', () => {
+    if (timer) apply();
+  });
 }

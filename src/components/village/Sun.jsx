@@ -3,7 +3,7 @@
 
 import { useEffect, useState } from 'react';
 import { getSunTimes, dhakaYMD } from '@/lib/sun';
-import { getNow } from '@/lib/night';
+import { getSceneNow } from '@/lib/night';
 import { useWeather } from '@/lib/useWeather';
 import { SUN_VISIBILITY } from '@/lib/weather';
 import { useSettings } from '@/lib/settings';
@@ -31,8 +31,8 @@ export default function Sun() {
   useEffect(() => {
     if (!city) return;
 
-    const update = () => {
-      const now = getNow();
+      const update = () => {
+      const now = getSceneNow();
       const { y, m, d } = dhakaYMD(now);
       const { sunrise, sunset } = getSunTimes(
         y, m, d, city.lat, city.lng
@@ -42,7 +42,11 @@ export default function Sun() {
 
     update();
     const id = setInterval(update, 30000);
-    return () => clearInterval(id);
+    window.addEventListener('village-preview', update);
+    return () => {
+      clearInterval(id);
+      window.removeEventListener('village-preview', update);
+    };
   }, [city?.id, city?.lat, city?.lng]);
 
   if (progress === null) return null;
@@ -64,7 +68,7 @@ export default function Sun() {
         background: sunColor(elevation),
         opacity: isUp ? weatherVisibility : 0,
         transition:
-          'left 30s linear, top 30s linear, opacity 2s ease, background 30s linear',
+                   'left 2s ease, top 2s ease, opacity 2s ease, background 2s ease',
       }}
     />
   );

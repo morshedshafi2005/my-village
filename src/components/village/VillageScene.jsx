@@ -18,6 +18,7 @@ import SeasonProps from '@/components/village/SeasonProps';
 import SoundControl from '@/components/ui/SoundControl';
 import PhaseDebug from '@/components/village/PhaseDebug';
 import InfoCards from '@/components/village/InfoCards';
+import ViewToggle from '@/components/ui/ViewToggle';
 import WeatherSky, {
   WeatherRain,
   PondRipples,
@@ -173,6 +174,7 @@ export default function VillageScene() {
 <TimerWidget />
             <SettingsPanel />
                <SoundControl />
+               <ViewToggle />
             <StickyNotes />
       <MiniCalendar />
       <div className="scene-note">
