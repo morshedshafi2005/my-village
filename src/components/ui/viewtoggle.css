@@ -1,6 +1,6 @@
 .view-toggle {
   position: absolute;
-  z-index: 20;
+  z-index: 9;
   top: 68px;
   left: 50%;
   translate: -50% 0;

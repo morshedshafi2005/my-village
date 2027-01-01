@@ -1,0 +1,59 @@
+.clock-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+}
+
+.face-switch {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  background: #20352c55;
+  pointer-events: auto;
+}
+
+.face-switch button {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fffde0;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.face-switch button[aria-pressed='true'] {
+  background: #fffbe9;
+  color: #2c3a2b;
+  text-shadow: none;
+}
+
+/* সময়ের ডান পাশে, নিচের লেখা না সরিয়ে */
+.analog-clock {
+  position: absolute;
+  left: calc(100% + 12px);
+  top: 50%;
+  width: 96px;
+  height: 96px;
+  translate: 0 -50%;
+}
+
+/* ফোন portrait: সময়ের নিচে ছোট করে */
+@media (max-width: 640px) and (orientation: portrait) {
+  .clock-row {
+    flex-wrap: wrap;
+    max-width: 55vw;
+  }
+
+  .analog-clock {
+    position: static;
+    width: 76px;
+    height: 76px;
+    translate: none;
+  }
+}
